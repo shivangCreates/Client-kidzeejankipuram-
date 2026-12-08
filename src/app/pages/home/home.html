@@ -1,0 +1,296 @@
+<app-home-hero />
+<app-wave-divider [color]="'#ffffff'" />
+
+<section class="home-section trust-strip" aria-label="Kidzee at a glance">
+  <div class="home-section__inner">
+    <div class="trust-strip__grid">
+      @for (counter of content.counters; track counter.label; let index = $index) {
+        <article class="trust-counter" [appScrollReveal]="'zoom-in'" [revealDelay]="index * 100" (revealed)="startCounters()">
+          <span class="trust-counter__icon" [class]="'trust-counter__icon trust-counter__icon--' + counter.tone" aria-hidden="true">{{ counter.icon }}</span>
+          <p class="trust-counter__value">{{ counterValues()[index] }}{{ counter.suffix }}</p>
+          <h2>{{ counter.label }}</h2>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+<app-wave-divider [color]="'var(--purple-soft)'" />
+
+<section class="home-section about-preview" aria-labelledby="about-preview-title">
+  <div class="home-section__inner about-preview__layout">
+    <div class="about-preview__images" [appScrollReveal]="'fade-right'">
+      <figure class="about-preview__image about-preview__image--main">
+        <img [ngSrc]="content.images[0].src" [width]="content.images[0].width" [height]="content.images[0].height" [alt]="content.about.imageAlt">
+      </figure>
+      <figure class="about-preview__image about-preview__image--small">
+        <img [ngSrc]="content.images[3].src" [width]="content.images[3].width" [height]="content.images[3].height" [alt]="content.images[3].alt">
+      </figure>
+      <span class="about-preview__sparkle" aria-hidden="true">✦</span>
+    </div>
+    <div class="about-preview__copy" [appScrollReveal]="'fade-left'">
+      <app-section-title
+        id="about-preview-title"
+        [label]="content.about.eyebrow"
+        [heading]="content.about.heading"
+        [highlight]="content.about.highlight"
+        [subtitle]="content.about.subtitle" />
+      <p class="about-preview__description">{{ content.about.description }}</p>
+      <ul class="about-preview__highlights">
+        @for (point of content.about.highlights; track point) {
+          <li><span aria-hidden="true">✓</span>{{ point }}</li>
+        }
+      </ul>
+      <a class="site-button site-button--primary" routerLink="/about">{{ content.about.buttonLabel }}</a>
+    </div>
+  </div>
+</section>
+<app-wave-divider [color]="'#ffffff'" [flip]="true" />
+<app-meet-centre-head variant="compact" />
+<app-wave-divider [color]="'var(--cream)'" />
+
+<section class="home-section programmes-preview" aria-labelledby="programmes-preview-title">
+  <div class="home-section__inner">
+    <app-section-title
+      id="programmes-preview-title"
+      [centered]="true"
+      [label]="content.homeSections.programmes.label"
+      [heading]="content.homeSections.programmes.heading"
+      [highlight]="content.homeSections.programmes.highlight"
+      [subtitle]="content.homeSections.programmes.subtitle" />
+    <div class="programmes-preview__grid">
+      @for (programme of content.programmes; track programme.id; let index = $index) {
+        <a
+          class="programme-card"
+          [class]="'programme-card programme-card--' + programme.tone"
+          [routerLink]="['/programmes']"
+          [fragment]="programme.id"
+          [appScrollReveal]="'fade-up'"
+          [revealDelay]="index * 90">
+          <span class="programme-card__icon" aria-hidden="true">{{ programme.icon }}</span>
+          <h3>{{ programme.name }}</h3>
+          <p>{{ programme.description }}</p>
+          <span class="programme-card__age">{{ programme.age }}</span>
+          <span class="programme-card__link">{{ content.homeSections.programmes.cardLinkLabel }} <span aria-hidden="true">→</span></span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+<app-wave-divider [color]="'#fff8e6'" />
+
+<section class="home-section why-preview" aria-labelledby="why-preview-title">
+  <div class="home-section__inner">
+    <app-section-title
+      id="why-preview-title"
+      [centered]="true"
+      [label]="content.homeSections.features.label"
+      [heading]="content.homeSections.features.heading"
+      [highlight]="content.homeSections.features.highlight"
+      [subtitle]="content.homeSections.features.subtitle" />
+    <div class="why-preview__grid">
+      @for (feature of content.features; track feature.title; let index = $index) {
+        <article
+          class="feature-tile"
+          [class]="'feature-tile feature-tile--' + feature.tone"
+          [appScrollReveal]="'zoom-in'"
+          [revealDelay]="index * 80">
+          <span class="feature-tile__icon" aria-hidden="true">{{ feature.icon }}</span>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+<app-wave-divider [color]="'#ffffff'" [flip]="true" />
+
+<section class="home-section routine-preview" aria-labelledby="routine-title">
+  <div class="home-section__inner">
+    <app-section-title
+      id="routine-title"
+      [centered]="true"
+      [label]="content.homeSections.routine.label"
+      [heading]="content.homeSections.routine.heading"
+      [highlight]="content.homeSections.routine.highlight"
+      [subtitle]="content.homeSections.routine.subtitle" />
+    <div class="routine-preview__timeline" [appScrollReveal]="'fade-up'">
+      <span class="routine-preview__track" aria-hidden="true"></span>
+      @for (step of content.routine; track step.title; let index = $index) {
+        <article class="routine-step" [appScrollReveal]="'fade-up'" [revealDelay]="index * 80">
+          <span class="routine-step__icon" aria-hidden="true">{{ step.icon }}</span>
+          <span class="routine-step__time">{{ step.time }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+<app-wave-divider [color]="'var(--purple-soft)'" />
+
+<section class="home-section gallery-preview" aria-labelledby="gallery-preview-title">
+  <div class="home-section__inner">
+    <app-section-title
+      id="gallery-preview-title"
+      [centered]="true"
+      [label]="content.homeSections.gallery.label"
+      [heading]="content.homeSections.gallery.heading"
+      [highlight]="content.homeSections.gallery.highlight"
+      [subtitle]="content.homeSections.gallery.subtitle" />
+    @defer (on viewport) {
+      <div class="gallery-preview__grid">
+        @for (image of featuredImages; track image.src; let index = $index) {
+          <button
+            class="gallery-preview__image"
+            type="button"
+            [attr.aria-label]="content.homeSections.photoActionLabel + ': ' + image.alt"
+            [appScrollReveal]="'zoom-in'"
+            [revealDelay]="index * 70"
+            (click)="openGallery(index)">
+            <img [ngSrc]="image.src" [width]="image.width" [height]="image.height" [alt]="image.alt">
+            <span aria-hidden="true">{{ content.homeSections.photoActionLabel }} ↗</span>
+          </button>
+        }
+      </div>
+    } @placeholder {
+      <div class="gallery-preview__grid gallery-preview__grid--placeholder" aria-hidden="true">
+        @for (placeholder of featuredImages; track placeholder.src) {
+          <span></span>
+        }
+      </div>
+    }
+    <div class="section-action">
+      <a class="site-button site-button--primary" routerLink="/gallery">{{ content.homeSections.gallery.buttonLabel }}</a>
+    </div>
+  </div>
+</section>
+<app-wave-divider [color]="'var(--cream)'" [flip]="true" />
+
+<section
+  class="home-section testimonials-preview"
+  aria-labelledby="testimonials-title"
+  aria-roledescription="carousel"
+  [attr.aria-label]="content.homeSections.testimonials.carouselLabel"
+  (mouseenter)="pauseCarousel(true)"
+  (mouseleave)="pauseCarousel(false)"
+  (touchstart)="onTouchStart($event)"
+  (touchend)="onTouchEnd($event)">
+  <div class="home-section__inner">
+    <app-section-title
+      id="testimonials-title"
+      [centered]="true"
+      [label]="content.homeSections.testimonials.label"
+      [heading]="content.homeSections.testimonials.heading"
+      [highlight]="content.homeSections.testimonials.highlight"
+      [subtitle]="content.homeSections.testimonials.subtitle" />
+    @defer (on viewport) {
+      <article class="testimonial-card" [appScrollReveal]="'fade-up'" aria-live="polite">
+        <span class="testimonial-card__quote-mark" aria-hidden="true">“</span>
+        <div class="testimonial-card__stars" [attr.aria-label]="content.testimonials[testimonialIndex()].rating + ' out of 5 stars'">
+          @for (star of ratingStars; track star) {
+            <span aria-hidden="true">★</span>
+          }
+        </div>
+        <blockquote>{{ content.testimonials[testimonialIndex()].quote }}</blockquote>
+        <p class="testimonial-card__name">{{ content.testimonials[testimonialIndex()].name }}</p>
+        <p class="testimonial-card__detail">{{ content.testimonials[testimonialIndex()].detail }}</p>
+      </article>
+      <div class="carousel-dots" role="group" [attr.aria-label]="content.homeSections.testimonials.carouselControlLabel">
+        @for (testimonial of content.testimonials; track testimonial.name; let index = $index) {
+          <button
+            type="button"
+            [attr.aria-label]="'Show testimonial ' + (index + 1)"
+            [attr.aria-current]="testimonialIndex() === index ? 'true' : null"
+            [class.carousel-dots__dot--active]="testimonialIndex() === index"
+            class="carousel-dots__dot"
+            (click)="setTestimonial(index)"></button>
+        }
+      </div>
+    } @placeholder {
+      <div class="testimonials-placeholder" aria-hidden="true">
+        <div class="testimonial-card testimonial-card--placeholder"></div>
+        <div class="carousel-dots carousel-dots--placeholder">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+<app-wave-divider [color]="'#ffffff'" />
+
+<section class="home-section faq-preview" aria-labelledby="faq-title">
+  <div class="home-section__inner faq-preview__layout">
+    <div [appScrollReveal]="'fade-right'">
+      <app-section-title
+        id="faq-title"
+        [label]="content.homeSections.faq.label"
+        [heading]="content.homeSections.faq.heading"
+        [highlight]="content.homeSections.faq.highlight"
+        [subtitle]="content.homeSections.faq.subtitle" />
+      <a class="faq-preview__contact" routerLink="/contact">{{ content.homeSections.faqContactLabel }} <span aria-hidden="true">→</span></a>
+    </div>
+    <app-faq-accordion [faqs]="content.faqs" />
+  </div>
+</section>
+<app-wave-divider [color]="'var(--purple)'" [flip]="true" />
+
+<section class="admissions-banner" aria-labelledby="admissions-banner-title">
+  <div class="admissions-banner__pattern" aria-hidden="true"></div>
+  <div class="admissions-banner__inner">
+    <div class="admissions-banner__copy" [appScrollReveal]="'fade-right'">
+      <p class="admissions-banner__eyebrow">{{ content.homeSections.admissions.eyebrow }}</p>
+      <h2 id="admissions-banner-title">{{ content.homeSections.admissions.heading }}</h2>
+      <p>{{ content.homeSections.admissions.description }}</p>
+      <div class="admissions-banner__actions">
+        <a class="site-button site-button--primary" href="#inquiry">{{ content.homeSections.admissions.visitLabel }}</a>
+        <a class="site-button site-button--secondary" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">{{ content.homeSections.admissions.whatsappLabel }}</a>
+      </div>
+    </div>
+    <img class="admissions-banner__monkey" ngSrc="assets/images/brand/monkey.png" width="262" height="360" alt="" aria-hidden="true">
+  </div>
+</section>
+<app-wave-divider [color]="'#fff8e6'" />
+
+<section class="home-section contact-preview" aria-labelledby="contact-preview-title">
+  <div class="home-section__inner">
+    <app-section-title
+      id="contact-preview-title"
+      [centered]="true"
+      [label]="content.homeSections.contact.label"
+      [heading]="content.homeSections.contact.heading"
+      [highlight]="content.homeSections.contact.highlight"
+      [subtitle]="content.homeSections.contact.subtitle" />
+    <div class="contact-preview__layout">
+      <div class="contact-preview__details">
+        @for (card of content.contactCards; track card.title; let index = $index) {
+          <article class="contact-card" [appScrollReveal]="'fade-up'" [revealDelay]="index * 80">
+            <span class="contact-card__icon" aria-hidden="true">{{ card.icon }}</span>
+            <div>
+              <h3>{{ card.title }}</h3>
+              <p>{{ card.detail }}</p>
+            </div>
+          </article>
+        }
+      </div>
+      <div class="contact-preview__map" [appScrollReveal]="'fade-left'">
+        @defer (on viewport) {
+          <iframe
+            [src]="mapEmbedUrl"
+            [title]="content.homeSections.contact.mapTitle"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        } @placeholder {
+          <div class="contact-preview__map-placeholder" aria-hidden="true"></div>
+        }
+      </div>
+    </div>
+    <section id="inquiry" class="inquiry-section" aria-label="Book a school visit">
+      <app-inquiry-form />
+    </section>
+  </div>
+</section>
+
+@if (galleryIndex() !== null) {
+  <app-gallery-lightbox [images]="featuredImages" [startIndex]="galleryIndex() ?? 0" (closed)="closeGallery()" />
+}

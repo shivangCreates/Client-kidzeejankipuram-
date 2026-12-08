@@ -1,0 +1,26 @@
+<div class="faq-list">
+  @for (faq of faqs(); track faq.question; let index = $index) {
+    <article class="faq-item" [class.faq-item--open]="openIndex() === index">
+      <h3>
+        <button
+          [id]="'faq-question-' + index"
+          class="faq-item__question"
+          type="button"
+          [attr.aria-expanded]="openIndex() === index"
+          [attr.aria-controls]="'faq-answer-' + index"
+          (click)="toggle(index)">
+          <span>{{ faq.question }}</span>
+          <span class="faq-item__toggle" aria-hidden="true">{{ openIndex() === index ? '−' : '+' }}</span>
+        </button>
+      </h3>
+      <div
+        class="faq-item__answer"
+        [id]="'faq-answer-' + index"
+        [attr.aria-labelledby]="'faq-question-' + index"
+        [hidden]="openIndex() !== index"
+        role="region">
+        <p>{{ faq.answer }}</p>
+      </div>
+    </article>
+  }
+</div>

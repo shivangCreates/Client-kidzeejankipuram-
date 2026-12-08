@@ -1,0 +1,362 @@
+:host {
+  display: block;
+}
+
+.page-section {
+  padding: clamp(3.8rem, 8vw, 6rem) 0;
+  background: #fff;
+}
+
+.page-section__inner {
+  width: min(100% - 2.5rem, 1160px);
+  margin-inline: auto;
+}
+
+.programme-detail {
+  display: grid;
+  margin-top: 3rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  align-items: center;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.5rem, 4vw, 3.6rem);
+  background: var(--cream);
+  border: 1px solid rgb(91 42 145 / 10%);
+  border-radius: 30px;
+  box-shadow: 0 14px 40px rgb(62 27 102 / 7%);
+  scroll-margin-top: 110px;
+}
+
+.programme-detail--reverse {
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.programme-detail--reverse .programme-detail__image {
+  order: 2;
+}
+
+.programme-detail__image {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--pink);
+  border: 0;
+  border-radius: 44% 56% 37% 63% / 46% 41% 59% 54%;
+  box-shadow: inset 0 0 0 7px #fff, var(--shadow-soft);
+  aspect-ratio: 3 / 2;
+}
+
+.programme-detail__image--sky {
+  background: #bceaff;
+}
+
+.programme-detail__image--yellow {
+  background: #fff0a3;
+}
+
+.programme-detail__image--green {
+  background: #c9efcc;
+}
+
+.programme-detail__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.programme-detail__image figcaption {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  width: 62px;
+  height: 62px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  font-size: 1.9rem;
+  place-items: center;
+}
+
+.programme-detail__age {
+  display: inline-flex;
+  min-height: 34px;
+  margin: 0 0 0.5rem;
+  padding: 0.3rem 0.75rem;
+  align-items: center;
+  color: var(--purple-dark);
+  background: var(--yellow);
+  border: 1px solid var(--purple);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.programme-detail__copy h2 {
+  margin: 0;
+  color: var(--purple-dark);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+}
+
+.programme-detail__description {
+  margin: 0.5rem 0 1rem;
+  color: #51465e;
+  line-height: 1.65;
+}
+
+.programme-detail__copy h3 {
+  margin: 1rem 0 0.4rem;
+  color: var(--purple-dark);
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.programme-detail__copy ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.programme-detail__copy li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.programme-detail__copy li span {
+  color: #276036;
+  font-weight: 900;
+}
+
+.programme-detail__schedule {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.programme-detail__schedule p {
+  display: flex;
+  margin: 0;
+  gap: 0.75rem;
+  color: #51465e;
+  font-size: 0.87rem;
+}
+
+.programme-detail__schedule strong {
+  min-width: 78px;
+  color: var(--purple);
+}
+
+.programme-detail__note {
+  margin: 0.8rem 0 1rem;
+  color: #665a72;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.page-button {
+  display: inline-flex;
+  min-height: 48px;
+  padding: 0.65rem 1.2rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--purple-dark);
+  background: var(--yellow);
+  border: 2px solid var(--purple);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--purple);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.brochure-programmes {
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
+
+.brochure-programmes__grid {
+  display: grid;
+  margin-top: 2rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.brochure-programme-card {
+  min-height: 190px;
+  padding: 1.25rem;
+  background: #f0e9fa;
+  border: 1px solid rgb(91 42 145 / 12%);
+  border-radius: 22px;
+  box-shadow: 0 10px 24px rgb(62 27 102 / 6%);
+}
+
+.brochure-programme-card--blue {
+  background: #e7f6fc;
+}
+
+.brochure-programme-card--pink {
+  background: #fff0f5;
+}
+
+.brochure-programme-card--purple {
+  background: #f0e9fa;
+}
+
+.brochure-programme-card__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  border-radius: 16px;
+  font-size: 1.6rem;
+  place-items: center;
+}
+
+.brochure-programme-card h3 {
+  margin: 0.9rem 0 0.35rem;
+  color: var(--purple-dark);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+.brochure-programme-card p,
+.home-learning-note p,
+.brochure-curriculum-card p {
+  margin: 0;
+  color: #51465e;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.brochure-curriculum {
+  margin-top: 3rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #f9f6fc;
+  border: 1px solid rgb(91 42 145 / 12%);
+  border-radius: 26px;
+}
+
+.brochure-curriculum > h3 {
+  margin: 0 0 1.25rem;
+  color: var(--purple-dark);
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  text-align: center;
+}
+
+.brochure-curriculum__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.brochure-curriculum-card {
+  display: flex;
+  min-height: 120px;
+  padding: 1rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: #fff;
+  border-radius: 18px;
+}
+
+.brochure-curriculum-card > span {
+  flex: 0 0 auto;
+  font-size: 1.45rem;
+}
+
+.brochure-curriculum-card h4 {
+  margin: 0 0 0.25rem;
+  color: var(--purple-dark);
+  font-size: 0.95rem;
+}
+
+.brochure-curriculum-card p {
+  font-size: 0.84rem;
+}
+
+.brochure-curriculum__footnote {
+  margin: 1rem 0 0;
+  color: #665a72;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.home-learning-note {
+  display: grid;
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  background: var(--cream);
+  border: 1px solid rgb(91 42 145 / 12%);
+  border-radius: 24px;
+}
+
+.home-learning-note__icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  background: var(--yellow);
+  border: 1px solid var(--purple);
+  border-radius: 17px;
+  font-size: 1.55rem;
+  place-items: center;
+}
+
+.home-learning-note h3 {
+  margin: 0 0 0.4rem;
+  color: var(--purple-dark);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+
+.home-learning-note .home-learning-note__availability {
+  margin-top: 0.5rem;
+  color: #665a72;
+  font-size: 0.84rem;
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .page-section__inner {
+    width: min(100% - 2rem, 1160px);
+  }
+
+  .programme-detail,
+  .programme-detail--reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .programme-detail--reverse .programme-detail__image {
+    order: 0;
+  }
+
+  .brochure-programmes__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brochure-curriculum__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 440px) {
+  .brochure-programmes__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-learning-note {
+    grid-template-columns: 1fr;
+  }
+
+  .brochure-curriculum__grid {
+    grid-template-columns: 1fr;
+  }
+}

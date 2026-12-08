@@ -1,0 +1,65 @@
+<app-page-banner
+  [eyebrow]="content.pageBanners.admissions.eyebrow"
+  [title]="content.pageBanners.admissions.title"
+  [description]="content.pageBanners.admissions.description" />
+<app-wave-divider [color]="'#ffffff'" />
+
+<section class="page-section admissions-process" aria-labelledby="admissions-process-title">
+  <div class="page-section__inner">
+    <app-section-title
+      id="admissions-process-title"
+      [centered]="true"
+      [label]="content.pageSections.admissions.label"
+      [heading]="content.pageSections.admissions.heading"
+      [highlight]="content.pageSections.admissions.highlight"
+      [subtitle]="content.pageSections.admissions.subtitle" />
+    <ol class="admissions-process__grid">
+      @for (step of content.admissionSteps; track step.title; let index = $index) {
+        <li class="admission-step" [appScrollReveal]="'fade-up'" [revealDelay]="index * 100">
+          <span class="admission-step__number">{{ index + 1 }}</span>
+          <span class="admission-step__icon" aria-hidden="true">{{ step.icon }}</span>
+          <h2>{{ step.title }}</h2>
+          <p>{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="page-section admissions-documents" aria-labelledby="documents-title">
+  <div class="page-section__inner admissions-documents__layout">
+    <div [appScrollReveal]="'fade-right'">
+      <app-section-title
+        [label]="content.pageSections.documents.label"
+        [heading]="content.pageSections.documents.heading"
+        [highlight]="content.pageSections.documents.highlight"
+        [subtitle]="content.pageSections.documents.subtitle" />
+      <ul class="documents-list">
+        @for (document of content.documents; track document) {
+          <li><span aria-hidden="true">✓</span>{{ document }}</li>
+        }
+      </ul>
+    </div>
+    <aside class="admissions-note" [appScrollReveal]="'fade-left'">
+      <span aria-hidden="true">💛</span>
+      <h2>{{ content.pageSections.fees.heading }} {{ content.pageSections.fees.highlight }}</h2>
+      <p>{{ content.pageSections.fees.subtitle }}</p>
+      <p>{{ content.pageSections.visitNote }}</p>
+      <a class="page-button" routerLink="/contact" fragment="inquiry">{{ content.pageSections.contactVisitLabel }}</a>
+    </aside>
+  </div>
+</section>
+
+<section class="page-section admissions-faq" aria-labelledby="admissions-faq-title">
+  <div class="page-section__inner admissions-faq__inner">
+    <app-section-title
+      id="admissions-faq-title"
+      [centered]="true"
+      [label]="content.homeSections.faq.label"
+      [heading]="content.homeSections.faq.heading"
+      [highlight]="content.homeSections.faq.highlight"
+      [subtitle]="content.homeSections.faq.subtitle" />
+    <app-faq-accordion [faqs]="content.faqs" />
+    <a class="admissions-faq__whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
+  </div>
+</section>

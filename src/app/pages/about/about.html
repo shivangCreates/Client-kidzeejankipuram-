@@ -1,0 +1,71 @@
+<app-page-banner
+  [eyebrow]="content.pageBanners.about.eyebrow"
+  [title]="content.pageBanners.about.title"
+  [description]="content.pageBanners.about.description" />
+<app-wave-divider [color]="'#ffffff'" />
+
+<section class="page-section about-story" aria-labelledby="about-story-title">
+  <div class="page-section__inner about-story__layout">
+    <figure class="about-story__image" [appScrollReveal]="'fade-right'">
+      <img [ngSrc]="content.images[2].src" [width]="content.images[2].width" [height]="content.images[2].height" [alt]="content.images[2].alt" priority>
+    </figure>
+    <div [appScrollReveal]="'fade-left'">
+      <app-section-title
+        id="about-story-title"
+        [label]="content.pageSections.aboutStory.label"
+        [heading]="content.pageSections.aboutStory.heading"
+        [highlight]="content.pageSections.aboutStory.highlight"
+        [subtitle]="content.pageSections.aboutStory.subtitle" />
+      <p class="about-story__copy">{{ content.aboutPage.story }}</p>
+    </div>
+  </div>
+</section>
+
+<app-wave-divider [color]="'var(--cream)'" />
+<app-meet-centre-head variant="full" />
+<app-wave-divider [color]="'#fff8e6'" />
+
+<section id="why-kidzee" class="page-section about-values" aria-labelledby="values-title">
+  <div class="page-section__inner">
+    <app-section-title
+      id="values-title"
+      [centered]="true"
+      [label]="content.pageSections.values.label"
+      [heading]="content.pageSections.values.heading"
+      [highlight]="content.pageSections.values.highlight"
+      [subtitle]="content.pageSections.values.subtitle" />
+    <div class="about-values__grid">
+      @for (value of content.aboutPage.values; track value.title; let index = $index) {
+        <article class="value-card" [appScrollReveal]="'fade-up'" [revealDelay]="index * 80">
+          <span aria-hidden="true">{{ value.icon }}</span>
+          <h3>{{ value.title }}</h3>
+          <p>{{ value.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="page-section about-team" aria-labelledby="team-title">
+  <div class="page-section__inner">
+    <app-section-title
+      id="team-title"
+      [centered]="true"
+      [label]="content.pageSections.team.label"
+      [heading]="content.pageSections.team.heading"
+      [highlight]="content.pageSections.team.highlight"
+      [subtitle]="content.pageSections.team.subtitle" />
+    <div class="about-team__grid">
+      @for (member of content.aboutPage.team; track member.name; let index = $index) {
+        <article class="team-card" [appScrollReveal]="'zoom-in'" [revealDelay]="index * 70">
+          <div class="team-card__portrait" aria-hidden="true">{{ member.icon }}</div>
+          <h3>{{ member.name }}</h3>
+          <p>{{ member.role }}</p>
+        </article>
+      }
+    </div>
+    <div class="about-team__action">
+      <a class="page-button" routerLink="/contact">{{ content.pageSections.contactVisitLabel }}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+<section class="hero" aria-labelledby="hero-title" (mousemove)="moveDecorations($event)" (mouseleave)="resetDecorations()">
+  <div class="hero__blob hero__blob--yellow" aria-hidden="true"></div>
+  <div class="hero__blob hero__blob--purple" aria-hidden="true"></div>
+
+  <div class="hero__parallax hero__star hero__star--one" data-parallax-speed="10" aria-hidden="true">
+    <span class="hero__float"><svg viewBox="0 0 48 48"><path d="m24 3 5.2 14.8L44 23l-14.8 5.2L24 43l-5.2-14.8L4 23l14.8-5.2L24 3Z"/></svg></span>
+  </div>
+  <div class="hero__parallax hero__star hero__star--two" data-parallax-speed="16" aria-hidden="true">
+    <span class="hero__float"><svg viewBox="0 0 48 48"><path d="m24 3 5.2 14.8L44 23l-14.8 5.2L24 43l-5.2-14.8L4 23l14.8-5.2L24 3Z"/></svg></span>
+  </div>
+  <div class="hero__parallax hero__cloud hero__cloud--one" data-parallax-speed="6" aria-hidden="true">
+    <span class="hero__float"><svg viewBox="0 0 120 70"><path d="M25 57a19 19 0 0 1-3-37 28 28 0 0 1 54-3 20 20 0 0 1 21 40H25Z"/></svg></span>
+  </div>
+  <div class="hero__parallax hero__cloud hero__cloud--two" data-parallax-speed="8" aria-hidden="true">
+    <span class="hero__float"><svg viewBox="0 0 120 70"><path d="M25 57a19 19 0 0 1-3-37 28 28 0 0 1 54-3 20 20 0 0 1 21 40H25Z"/></svg></span>
+  </div>
+  <div class="hero__parallax hero__balloon hero__balloon--one" data-parallax-speed="12" aria-hidden="true">
+    <span class="hero__float"><svg viewBox="0 0 64 100"><path d="M32 5C17 5 7 19 7 35c0 20 14 35 25 44 11-9 25-24 25-44C57 19 47 5 32 5Z"/><path d="m28 80 4 7 4-7m-4 7v11"/></svg></span>
+  </div>
+  <div class="hero__parallax hero__balloon hero__balloon--two" data-parallax-speed="7" aria-hidden="true">
+    <span class="hero__float"><svg viewBox="0 0 64 100"><path d="M32 5C17 5 7 19 7 35c0 20 14 35 25 44 11-9 25-24 25-44C57 19 47 5 32 5Z"/><path d="m28 80 4 7 4-7m-4 7v11"/></svg></span>
+  </div>
+  <div class="hero__parallax hero__abc" data-parallax-speed="12" aria-hidden="true">
+    <span class="hero__float"><svg viewBox="0 0 72 72"><path d="m8 16 42-9 14 12-42 9L8 16Z"/><path d="M8 16v43l14 7V28M22 28l42-9v43l-42 4"/><text x="29" y="46">A</text></svg></span>
+  </div>
+  <div class="hero__parallax hero__sun" data-parallax-speed="5" aria-hidden="true">
+    <span class="hero__float"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="20"/><path d="M50 4v13m0 66v13M4 50h13m66 0h13M17.5 17.5l9 9m47 47 9 9m0-65-9 9m-47 47-9 9"/></svg></span>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="hero__badge hero__enter hero__enter--one"><span aria-hidden="true">✦</span> {{ content.hero.badge }}</p>
+      <h1 id="hero-title" class="hero__title hero__enter hero__enter--two">
+        {{ content.hero.firstLine }}
+        <span class="hero__headline-line">
+          @for (word of content.hero.highlights; track word; let index = $index) {
+            <span class="hero__highlight" [class.hero__highlight--play]="index === 0" [class.hero__highlight--learn]="index === 1" [class.hero__highlight--grow]="index === 2">{{ word }}</span>
+            @if (index === 1) {
+              {{ ' ' + content.hero.connector + ' ' }}
+            }
+            @if (index !== content.hero.highlights.length - 1) {
+              {{ ' ' }}
+            }
+          }
+        </span>
+      </h1>
+      <p class="hero__intro hero__enter hero__enter--three">{{ content.hero.description }}</p>
+      <div class="hero__actions hero__enter hero__enter--four">
+        <a class="hero__button hero__button--primary" href="#inquiry">{{ content.hero.visitLabel }}</a>
+        <a class="hero__button hero__button--secondary" [href]="callHref">{{ content.hero.callLabel }}</a>
+      </div>
+      <ul class="hero__trust hero__enter hero__enter--five" aria-label="What families can count on">
+        @for (point of content.trustPoints; track point.label; let index = $index) {
+          <li>
+            <span class="hero__trust-icon" [class.hero__trust-icon--teacher]="index === 0" [class.hero__trust-icon--safe]="index === 1" [class.hero__trust-icon--learn]="index === 2" aria-hidden="true">{{ point.icon }}</span>
+            <span>{{ point.label }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="hero__mascot hero__enter hero__enter--six">
+      <app-hero-mascot />
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#main-content" aria-label="Scroll down to explore">
+    <span aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </span>
+    <span>{{ content.hero.scrollLabel }}</span>
+  </a>
+
+</section>

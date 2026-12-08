@@ -1,0 +1,120 @@
+<section
+  class="centre-head"
+  [class.centre-head--compact]="variant === 'compact'"
+  [attr.aria-labelledby]="'centre-head-title'">
+  <div class="centre-head__inner">
+    <figure class="centre-head__portrait" [appScrollReveal]="'fade-right'">
+      <div class="centre-head__photo-art">
+        <span class="centre-head__blob" aria-hidden="true"></span>
+        <span class="centre-head__yellow-shape" aria-hidden="true"></span>
+        <span class="centre-head__doodle centre-head__doodle--star" aria-hidden="true">✦</span>
+        <span class="centre-head__doodle centre-head__doodle--heart" aria-hidden="true">♡</span>
+        <div class="centre-head__photo-frame">
+          <img
+            [ngSrc]="content.photo.src"
+            [width]="content.photo.width"
+            [height]="content.photo.height"
+            [priority]="variant === 'compact'"
+            [alt]="content.photo.alt">
+        </div>
+        <div class="centre-head__experience-badge">
+          <strong>{{ content.experienceBadge.value }}</strong>
+          <span>{{ content.experienceBadge.label }}</span>
+        </div>
+      </div>
+      <figcaption class="centre-head__nameplate">
+        <span>{{ content.name }}</span>
+        <small>{{ content.role }}</small>
+      </figcaption>
+    </figure>
+
+    <div class="centre-head__copy">
+      <app-section-title
+        id="centre-head-title"
+        [label]="content.section.label"
+        [heading]="content.section.heading"
+        [highlight]="content.section.highlight"
+        [subtitle]="content.section.subtitle" />
+
+      @if (variant === 'compact') {
+        <p class="centre-head__short-intro">{{ content.shortIntro }}</p>
+      } @else {
+        <div class="centre-head__introduction">
+          @for (paragraph of content.introduction; track paragraph; let index = $index) {
+            <p [appScrollReveal]="'fade-up'" [revealDelay]="index * 80">{{ paragraph }}</p>
+          }
+        </div>
+      }
+
+      <ul class="centre-head__credentials" [attr.aria-label]="content.name + ' credentials'">
+        @for (
+          credential of (variant === 'compact' ? compactCredentials : content.credentials);
+          track credential.label;
+          let index = $index
+        ) {
+          <li [appScrollReveal]="'zoom-in'" [revealDelay]="index * 80">
+            <span aria-hidden="true">{{ credential.icon }}</span>
+            {{ credential.label }}
+          </li>
+        }
+      </ul>
+
+      @if (variant === 'full') {
+        <blockquote class="centre-head__welcome" [appScrollReveal]="'fade-up'">
+          <span class="centre-head__quote-mark" aria-hidden="true">“</span>
+          <p>{{ content.welcome.message }}</p>
+          <footer><cite>{{ content.welcome.signature }}</cite></footer>
+        </blockquote>
+
+        <div class="centre-head__beliefs">
+          @for (belief of content.beliefs; track belief.title; let index = $index) {
+            <article class="centre-head__belief" [appScrollReveal]="'zoom-in'" [revealDelay]="index * 100">
+              <span class="centre-head__belief-icon" aria-hidden="true">{{ belief.icon }}</span>
+              <div>
+                <h3>{{ belief.title }}</h3>
+                <p>{{ belief.message }}</p>
+              </div>
+            </article>
+          }
+        </div>
+
+        <div class="centre-head__journey" [appScrollReveal]="'fade-up'">
+          <h3>{{ content.journey.label }}</h3>
+          <ol>
+            @for (milestone of content.journey.milestones; track milestone.date) {
+              <li>
+                <strong>{{ milestone.date }}</strong>
+                <span>{{ milestone.description }}</span>
+              </li>
+            }
+          </ol>
+          <img
+            class="centre-head__journey-monkey"
+            ngSrc="/images/brand/monkey.png"
+            width="44"
+            height="60"
+            alt=""
+            aria-hidden="true">
+        </div>
+      }
+
+      <div class="centre-head__actions">
+        <a
+          class="centre-head__button centre-head__button--primary"
+          [routerLink]="variant === 'compact' ? '/' : '/contact'"
+          fragment="inquiry">
+          {{ content.actions.visit }}
+        </a>
+        @if (variant === 'full') {
+          <a
+            class="centre-head__button centre-head__button--secondary"
+            [href]="whatsappHref"
+            target="_blank"
+            rel="noopener noreferrer">
+            {{ content.actions.whatsapp }}
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>

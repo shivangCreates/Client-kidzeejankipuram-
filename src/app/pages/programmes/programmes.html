@@ -1,0 +1,92 @@
+<app-page-banner
+  [eyebrow]="content.pageBanners.programmes.eyebrow"
+  [title]="content.pageBanners.programmes.title"
+  [description]="content.pageBanners.programmes.description" />
+<app-wave-divider [color]="'#ffffff'" />
+
+<section class="page-section programmes-page" aria-labelledby="programmes-page-title">
+  <div class="page-section__inner">
+    <app-section-title
+      id="programmes-page-title"
+      [centered]="true"
+      [label]="content.pageSections.programmes.label"
+      [heading]="content.pageSections.programmes.heading"
+      [highlight]="content.pageSections.programmes.highlight"
+      [subtitle]="content.pageSections.programmes.subtitle" />
+    @for (programme of content.programmes; track programme.id; let index = $index) {
+      <article class="programme-detail" [class.programme-detail--reverse]="index % 2 === 1" [id]="programme.id" [appScrollReveal]="index % 2 === 0 ? 'fade-up' : 'fade-left'">
+        <figure class="programme-detail__image" [class]="'programme-detail__image programme-detail__image--' + programme.tone">
+          <img [ngSrc]="programme.image" [width]="960" [height]="640" [alt]="programme.imageAlt" [priority]="index === 0">
+          <figcaption aria-hidden="true">{{ programme.icon }}</figcaption>
+        </figure>
+        <div class="programme-detail__copy">
+          <p class="programme-detail__age">{{ programme.age }}</p>
+          <h2>{{ programme.name }}</h2>
+          <p class="programme-detail__description">{{ programme.description }}</p>
+          <h3>{{ content.pageSections.learnLabel }}</h3>
+          <ul>
+            @for (skill of programme.learns; track skill) {
+              <li><span aria-hidden="true">✓</span>{{ skill }}</li>
+            }
+          </ul>
+          <h3>{{ content.pageSections.scheduleLabel }}</h3>
+          <div class="programme-detail__schedule">
+            @for (item of programme.schedule; track item.time) {
+              <p><strong>{{ item.time }}</strong><span>{{ item.activity }}</span></p>
+            }
+          </div>
+          <p class="programme-detail__note">{{ content.pageSections.visitNote }}</p>
+          <a class="page-button" routerLink="/contact" fragment="inquiry">{{ content.pageSections.enquireLabel }}</a>
+        </div>
+      </article>
+    }
+
+    <section class="brochure-programmes" aria-labelledby="brochure-programmes-title">
+      <app-section-title
+        id="brochure-programmes-title"
+        [centered]="true"
+        [label]="learningContent.label"
+        [heading]="learningContent.heading"
+        [highlight]="learningContent.highlight"
+        [subtitle]="learningContent.intro" />
+      <div class="brochure-programmes__grid">
+        @for (item of learningContent.cards; track item.name; let index = $index) {
+          <article
+            class="brochure-programme-card"
+            [class]="'brochure-programme-card brochure-programme-card--' + item.tone"
+            [appScrollReveal]="'zoom-in'"
+            [revealDelay]="index * 70">
+            <span class="brochure-programme-card__icon" aria-hidden="true">{{ item.illustration }}</span>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+          </article>
+        }
+      </div>
+
+      <div class="brochure-curriculum" [appScrollReveal]="'fade-up'">
+        <h3>{{ curriculumContent.title }}</h3>
+        <div class="brochure-curriculum__grid">
+          @for (feature of curriculumContent.features; track feature.title; let index = $index) {
+            <article class="brochure-curriculum-card" [appScrollReveal]="'zoom-in'" [revealDelay]="index * 60">
+              <span aria-hidden="true">{{ feature.icon }}</span>
+              <div>
+                <h4>{{ feature.title }}</h4>
+                <p>{{ feature.description }}</p>
+              </div>
+            </article>
+          }
+        </div>
+        <p class="brochure-curriculum__footnote">{{ curriculumContent.footnote }}</p>
+      </div>
+
+      <aside class="home-learning-note" [appScrollReveal]="'fade-up'">
+        <span class="home-learning-note__icon" aria-hidden="true">🏠</span>
+        <div>
+          <h3>{{ learningContent.homeLearning.title }}</h3>
+          <p>{{ learningContent.homeLearning.description }}</p>
+          <p class="home-learning-note__availability">{{ learningContent.homeLearning.availabilityNote }}</p>
+        </div>
+      </aside>
+    </section>
+  </div>
+</section>

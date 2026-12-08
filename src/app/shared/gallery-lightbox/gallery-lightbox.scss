@@ -1,0 +1,93 @@
+:host {
+  position: relative;
+  z-index: 90;
+}
+
+.lightbox__backdrop {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  padding: 1rem;
+  background: rgb(25 16 35 / 88%);
+  backdrop-filter: blur(5px);
+  place-items: center;
+}
+
+.lightbox__dialog {
+  position: relative;
+  display: grid;
+  width: min(100%, 1000px);
+  min-height: min(80vh, 620px);
+  padding: 3.5rem 4rem 1.5rem;
+  align-items: center;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 0.8rem;
+}
+
+.lightbox__dialog:focus {
+  outline: 0;
+}
+
+.lightbox__dialog figure {
+  margin: 0;
+}
+
+.lightbox__dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.lightbox__dialog figcaption {
+  margin-top: 0.6rem;
+  color: #fff;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.lightbox__close,
+.lightbox__arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--purple-dark);
+  background: var(--yellow);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.9rem;
+  line-height: 1;
+  place-items: center;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .lightbox__dialog {
+    min-height: 55vh;
+    padding: 3.5rem 0.25rem 1rem;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 0.4rem;
+  }
+
+  .lightbox__arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox__dialog img {
+    animation: none;
+  }
+}

@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+
+.section-title {
+  max-width: 700px;
+}
+
+.section-title--centered {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-title__label {
+  display: inline-flex;
+  min-height: 32px;
+  margin: 0 0 0.6rem;
+  padding: 0.3rem 0.8rem;
+  align-items: center;
+  color: var(--purple-dark);
+  background: var(--purple-soft);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.section-title h2 {
+  margin: 0;
+  color: var(--purple-dark);
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 4vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.section-title h2 span {
+  color: var(--purple);
+}
+
+.section-title__squiggle {
+  display: block;
+  width: 130px;
+  height: 12px;
+  margin: 0.4rem 0 0.5rem;
+  overflow: visible;
+}
+
+.section-title--centered .section-title__squiggle {
+  margin-inline: auto;
+}
+
+.section-title__squiggle path {
+  fill: none;
+  stroke: var(--orange);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.section-title__subtitle {
+  margin: 0;
+  color: #665a72;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}

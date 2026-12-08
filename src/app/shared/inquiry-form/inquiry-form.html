@@ -1,0 +1,217 @@
+<div class="inquiry-layout" [appScrollReveal]="'fade-up'">
+  <div class="inquiry-card">
+    @if (status() === 'success') {
+      <section class="inquiry-result inquiry-result--success" aria-live="polite">
+        <div class="inquiry-result__confetti" aria-hidden="true">
+          @for (piece of confettiPieces; track piece) {
+            <span [style.--piece]="piece"></span>
+          }
+        </div>
+        <img
+          class="inquiry-result__monkey"
+          ngSrc="assets/images/brand/monkey.png"
+          width="68"
+          height="94"
+          alt=""
+          aria-hidden="true">
+        <span class="inquiry-result__icon" aria-hidden="true">🎉</span>
+        <h2>{{ content.inquiryForm.successHeading }}</h2>
+        <p>{{ content.inquiryForm.successMessage }}</p>
+        <a class="inquiry-button inquiry-button--primary" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+          {{ content.inquiryForm.whatsappLabel }}
+        </a>
+        <button class="inquiry-result__again" type="button" (click)="startAnotherInquiry()">
+          {{ content.inquiryForm.anotherInquiryLabel }}
+        </button>
+      </section>
+    } @else if (status() === 'error') {
+      <section class="inquiry-result inquiry-result--error" role="alert">
+        <span class="inquiry-result__icon" aria-hidden="true">💛</span>
+        <h2>{{ content.inquiryForm.errorHeading }}</h2>
+        <p>{{ errorMessage() }}</p>
+        <button class="inquiry-button inquiry-button--primary" type="button" (click)="retry()">
+          {{ content.inquiryForm.retryLabel }}
+        </button>
+      </section>
+    } @else {
+      <header class="inquiry-card__heading">
+        <p class="inquiry-card__eyebrow">{{ content.inquiryForm.eyebrow }}</p>
+        <h2>{{ content.inquiryForm.heading }}</h2>
+        <p>{{ content.inquiryForm.description }}</p>
+      </header>
+
+      <form
+        class="inquiry-form"
+        [class.inquiry-form--shake]="shakeForm()"
+        [formGroup]="form"
+        (ngSubmit)="submit()"
+        novalidate>
+        <div class="inquiry-form__grid">
+          <div class="inquiry-field" [class.inquiry-field--filled]="form.controls.parent_name.value">
+            <span class="inquiry-field__icon" aria-hidden="true">👤</span>
+            <input id="parent_name" type="text" formControlName="parent_name" placeholder=" " autocomplete="name"
+              [attr.aria-invalid]="fieldError('parent_name') ? 'true' : null"
+              [attr.aria-describedby]="fieldError('parent_name') ? 'parent_name-error' : null">
+            <label for="parent_name">{{ content.inquiryForm.fields.parentName }}</label>
+            @if (fieldError('parent_name'); as error) {
+              <p class="inquiry-field__error" id="parent_name-error" aria-live="polite">{{ error }}</p>
+            }
+          </div>
+
+          <div class="inquiry-field" [class.inquiry-field--filled]="form.controls.phone.value">
+            <span class="inquiry-field__icon" aria-hidden="true">☎</span>
+            <input id="phone" type="tel" formControlName="phone" placeholder=" " autocomplete="tel-national"
+              inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}"
+              [attr.aria-invalid]="fieldError('phone') ? 'true' : null"
+              [attr.aria-describedby]="fieldError('phone') ? 'phone-hint phone-error' : 'phone-hint'">
+            <label for="phone">{{ content.inquiryForm.fields.phone }}</label>
+            <span id="phone-hint" class="visually-hidden">{{ content.inquiryForm.phoneHint }}</span>
+            @if (fieldError('phone'); as error) {
+              <p class="inquiry-field__error" id="phone-error" aria-live="polite">{{ error }}</p>
+            }
+          </div>
+
+          <div class="inquiry-field" [class.inquiry-field--filled]="form.controls.email.value">
+            <span class="inquiry-field__icon" aria-hidden="true">✉</span>
+            <input id="email" type="email" formControlName="email" placeholder=" " autocomplete="email"
+              [attr.aria-invalid]="fieldError('email') ? 'true' : null"
+              [attr.aria-describedby]="fieldError('email') ? 'email-error' : null">
+            <label for="email">{{ content.inquiryForm.fields.email }}</label>
+            @if (fieldError('email'); as error) {
+              <p class="inquiry-field__error" id="email-error" aria-live="polite">{{ error }}</p>
+            }
+          </div>
+
+          <div class="inquiry-field" [class.inquiry-field--filled]="form.controls.child_name.value">
+            <span class="inquiry-field__icon" aria-hidden="true">🧒</span>
+            <input id="child_name" type="text" formControlName="child_name" placeholder=" " autocomplete="off"
+              [attr.aria-invalid]="fieldError('child_name') ? 'true' : null"
+              [attr.aria-describedby]="fieldError('child_name') ? 'child_name-error' : null">
+            <label for="child_name">{{ content.inquiryForm.fields.childName }}</label>
+            @if (fieldError('child_name'); as error) {
+              <p class="inquiry-field__error" id="child_name-error" aria-live="polite">{{ error }}</p>
+            }
+          </div>
+
+          <div class="inquiry-field inquiry-field--select" [class.inquiry-field--filled]="form.controls.program.value">
+            <span class="inquiry-field__icon" aria-hidden="true">🎒</span>
+            <select id="program" formControlName="program" autocomplete="off"
+              [attr.aria-invalid]="fieldError('program') ? 'true' : null"
+              [attr.aria-describedby]="fieldError('program') ? 'program-error' : null">
+              <option value="" disabled>{{ content.inquiryForm.fields.chooseProgramme }}</option>
+              @for (program of content.inquiryForm.programs; track program) {
+                <option [value]="program">{{ program }}</option>
+              }
+            </select>
+            <label for="program">{{ content.inquiryForm.fields.programme }}</label>
+            @if (fieldError('program'); as error) {
+              <p class="inquiry-field__error" id="program-error" aria-live="polite">{{ error }}</p>
+            }
+          </div>
+
+          <div class="inquiry-field inquiry-field--select" [class.inquiry-field--filled]="form.controls.child_age.value">
+            <span class="inquiry-field__icon" aria-hidden="true">🕰</span>
+            <select id="child_age" formControlName="child_age" autocomplete="off">
+              <option value="">{{ content.inquiryForm.fields.chooseAge }}</option>
+              @for (age of content.inquiryForm.ages; track age) {
+                <option [value]="age">{{ age }}</option>
+              }
+            </select>
+            <label for="child_age">{{ content.inquiryForm.fields.childAge }}</label>
+          </div>
+
+          <div class="inquiry-field inquiry-field--date" [class.inquiry-field--filled]="form.controls.visit_date.value">
+            <span class="inquiry-field__icon" aria-hidden="true">📅</span>
+            <input id="visit_date" type="date" formControlName="visit_date" [min]="today" autocomplete="off"
+              [attr.aria-invalid]="fieldError('visit_date') ? 'true' : null"
+              [attr.aria-describedby]="fieldError('visit_date') ? 'visit_date-error' : null">
+            <label for="visit_date">{{ content.inquiryForm.fields.visitDate }}</label>
+            @if (fieldError('visit_date'); as error) {
+              <p class="inquiry-field__error" id="visit_date-error" aria-live="polite">{{ error }}</p>
+            }
+          </div>
+
+          <div class="inquiry-field inquiry-field--message" [class.inquiry-field--filled]="form.controls.message.value">
+            <span class="inquiry-field__icon" aria-hidden="true">💬</span>
+            <textarea id="message" formControlName="message" placeholder=" " rows="3" maxlength="300" autocomplete="off"
+              aria-describedby="message-hint message-count"></textarea>
+            <label for="message">{{ content.inquiryForm.fields.message }}</label>
+            <span id="message-hint" class="visually-hidden">{{ content.inquiryForm.fields.messageHint }}</span>
+            <span class="inquiry-field__counter" id="message-count" aria-live="polite">
+              {{ form.controls.message.value.length }}/300
+            </span>
+            @if (fieldError('message'); as error) {
+              <p class="inquiry-field__error" id="message-error" aria-live="polite">{{ error }}</p>
+            }
+          </div>
+
+          <div class="inquiry-consent">
+            <input id="consent" type="checkbox" formControlName="consent"
+              [attr.aria-invalid]="fieldError('consent') ? 'true' : null"
+              [attr.aria-describedby]="fieldError('consent') ? 'consent-error' : null">
+            <label for="consent">{{ content.inquiryForm.fields.consent }}</label>
+            @if (fieldError('consent'); as error) {
+              <p class="inquiry-field__error" id="consent-error" aria-live="polite">{{ error }}</p>
+            }
+          </div>
+        </div>
+
+        <div class="inquiry-honeypot" aria-hidden="true">
+          <label for="website">{{ content.inquiryForm.honeypotLabel }}</label>
+          <input id="website" type="text" formControlName="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="inquiry-form__actions">
+          <button class="inquiry-button inquiry-button--primary" type="submit" [disabled]="status() === 'sending'">
+            @if (status() === 'sending') {
+              <span class="inquiry-button__spinner" aria-hidden="true"></span>
+              {{ content.inquiryForm.loadingLabel }}
+            } @else {
+              {{ content.inquiryForm.submitLabel }}
+            }
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+
+  <aside class="inquiry-info">
+    <img
+      class="inquiry-info__monkey"
+      ngSrc="assets/images/brand/monkey.png"
+      width="84"
+      height="115"
+      alt=""
+      aria-hidden="true">
+    <p class="inquiry-info__eyebrow">Kidzee Jankipuram</p>
+    <h2>{{ content.inquiryForm.infoHeading }}</h2>
+    <p class="inquiry-info__description">{{ content.inquiryForm.infoDescription }}</p>
+    <dl class="inquiry-info__details">
+      <div>
+        <dt><span aria-hidden="true">📍</span> {{ content.inquiryForm.contactLabels.address }}</dt>
+        <dd>{{ content.school.fullAddress }}</dd>
+      </div>
+      <div>
+        <dt><span aria-hidden="true">☎</span> {{ content.inquiryForm.contactLabels.phone }}</dt>
+        <dd>{{ content.school.phone }}</dd>
+      </div>
+      <div>
+        <dt><span aria-hidden="true">✉</span> {{ content.inquiryForm.contactLabels.email }}</dt>
+        <dd>{{ content.school.email }}</dd>
+      </div>
+      <div>
+        <dt><span aria-hidden="true">🕘</span> {{ content.inquiryForm.contactLabels.hours }}</dt>
+        <dd>{{ content.school.hours }}</dd>
+      </div>
+    </dl>
+    <h3>{{ content.inquiryForm.whyParentsTitle }}</h3>
+    <ul class="inquiry-info__points">
+      @for (point of content.inquiryForm.infoPoints; track point) {
+        <li><span aria-hidden="true">✓</span>{{ point }}</li>
+      }
+    </ul>
+    <a class="inquiry-button inquiry-button--whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+      {{ content.inquiryForm.whatsappLabel }}
+    </a>
+  </aside>
+</div>

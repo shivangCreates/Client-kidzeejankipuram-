@@ -1,0 +1,21 @@
+@if (isOpen()) {
+  <div class="admission-popup__backdrop" (click)="backdropClick($event)">
+    <section
+      class="admission-popup__card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admission-popup-title"
+      tabindex="-1">
+      <img class="admission-popup__monkey" src="assets/images/brand/monkey.png" alt="" aria-hidden="true" width="70" height="96">
+      <div class="admission-popup__sparkles" aria-hidden="true">
+        <span>✦</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+      </div>
+      <button class="admission-popup__close" type="button" aria-label="Close admission announcement" (click)="close()">×</button>
+      <p class="admission-popup__eyebrow">A little hello from Kidzee</p>
+      <h2 id="admission-popup-title"><span aria-hidden="true">🎉</span> Admissions Open 2027-28</h2>
+      <p class="admission-popup__message">Limited seats for Playgroup, Nursery and Kindergarten. Book a visit today!</p>
+      <button class="admission-popup__enquire" type="button" (click)="enquire()">Enquire Now</button>
+      <button class="admission-popup__later" type="button" (click)="close()">Maybe later</button>
+    </section>
+  </div>
+}

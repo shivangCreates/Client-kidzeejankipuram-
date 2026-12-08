@@ -1,0 +1,42 @@
+<app-page-banner
+  [eyebrow]="content.pageBanners.contact.eyebrow"
+  [title]="content.pageBanners.contact.title"
+  [description]="content.pageBanners.contact.description" />
+
+<section class="page-section contact-page" aria-labelledby="contact-page-title">
+  <div class="page-section__inner">
+    <app-section-title
+      id="contact-page-title"
+      [centered]="true"
+      [label]="content.pageSections.contact.label"
+      [heading]="content.pageSections.contact.heading"
+      [highlight]="content.pageSections.contact.highlight"
+      [subtitle]="content.pageSections.contact.subtitle" />
+    <div class="contact-page__cards">
+      @for (card of content.contactCards; track card.title; let index = $index) {
+        <article class="contact-card" [appScrollReveal]="'fade-up'" [revealDelay]="index * 80">
+          <span aria-hidden="true">{{ card.icon }}</span>
+          <h2>{{ card.title }}</h2>
+          <p>{{ card.detail }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="contact-map" aria-label="School location">
+  @defer (on viewport) {
+    <iframe
+      [src]="mapEmbedUrl"
+      [title]="content.homeSections.contact.mapTitle"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  } @placeholder {
+    <div class="contact-map__placeholder" aria-hidden="true"></div>
+  }
+</section>
+
+<section id="inquiry" class="page-section contact-inquiry" aria-label="Book a school visit">
+  <app-inquiry-form />
+</section>

@@ -1,0 +1,46 @@
+<app-page-banner
+  [eyebrow]="content.pageBanners.gallery.eyebrow"
+  [title]="content.pageBanners.gallery.title"
+  [description]="content.pageBanners.gallery.description" />
+
+<section class="page-section gallery-page" aria-labelledby="gallery-page-title">
+  <div class="page-section__inner">
+    <app-section-title
+      id="gallery-page-title"
+      [centered]="true"
+      [label]="content.pageSections.gallery.label"
+      [heading]="content.pageSections.gallery.heading"
+      [highlight]="content.pageSections.gallery.highlight"
+      [subtitle]="content.pageSections.gallery.subtitle" />
+    <div class="gallery-filters" role="group" aria-label="Filter gallery by category">
+      @for (filter of filters; track filter) {
+        <button
+          type="button"
+          class="gallery-filter"
+          [class.gallery-filter--active]="activeFilter() === filter"
+          [attr.aria-pressed]="activeFilter() === filter"
+          (click)="setFilter(filter)">
+          {{ filter }}
+        </button>
+      }
+    </div>
+    <div class="gallery-page__grid">
+      @for (image of filteredImages(); track image.src; let index = $index) {
+        <button
+          class="gallery-page__image"
+          type="button"
+          [attr.aria-label]="content.homeSections.photoActionLabel + ': ' + image.alt"
+          [appScrollReveal]="'zoom-in'"
+          [revealDelay]="index * 35"
+          (click)="openLightbox(index)">
+          <img [ngSrc]="image.src" [width]="image.width" [height]="image.height" [alt]="image.alt" [priority]="image.src === content.images[0].src">
+          <span>{{ image.category }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+@if (lightboxIndex() !== null) {
+  <app-gallery-lightbox [images]="filteredImages()" [startIndex]="lightboxIndex() ?? 0" (closed)="closeLightbox()" />
+}

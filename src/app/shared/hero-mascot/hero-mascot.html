@@ -1,0 +1,25 @@
+<div class="hero-mascot" aria-label="Kidzee logo with its monkey mascot">
+  <span class="hero-mascot__glow" aria-hidden="true"></span>
+  <span class="hero-mascot__ground-shadow" aria-hidden="true"></span>
+  <img
+    class="hero-mascot__wordmark"
+    ngSrc="assets/images/brand/kidzee.png"
+    alt="Kidzee"
+    width="768"
+    height="768"
+    priority>
+  <button
+    class="hero-mascot__character"
+    [class.hero-mascot__character--jumping]="jumping()"
+    type="button"
+    aria-label="Say hello to the Kidzee monkey mascot"
+    (click)="jump()">
+    <img
+      class="hero-mascot__monkey"
+      ngSrc="assets/images/brand/monkey.png"
+      alt=""
+      width="262"
+      height="360"
+      priority>
+  </button>
+</div>

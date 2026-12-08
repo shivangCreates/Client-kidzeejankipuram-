@@ -1,0 +1,236 @@
+<div class="journey-page">
+  <section class="journey-hero" aria-labelledby="journey-title">
+    <span class="journey-hero__doodle journey-hero__doodle--star" aria-hidden="true">✦</span>
+    <span class="journey-hero__doodle journey-hero__doodle--heart" aria-hidden="true">♡</span>
+    <span class="journey-hero__doodle journey-hero__doodle--plane" aria-hidden="true">➤</span>
+    <div class="journey-hero__inner">
+      <div class="journey-hero__copy">
+        <p class="journey-hero__eyebrow">{{ content.hero.subtitle }}</p>
+        <h1 id="journey-title">{{ content.hero.title }} <span>{{ content.pageTitle }}</span></h1>
+        <div class="journey-hero__principle">
+          <span class="journey-hero__principle-icon" aria-hidden="true">💛</span>
+          <p>{{ content.hero.principle }} <strong>{{ content.hero.principleEmphasis }}</strong></p>
+        </div>
+        <div class="journey-hero__actions">
+          <a class="journey-button journey-button--primary" [href]="'#' + content.safety.id">
+            {{ content.hero.startLabel }}
+          </a>
+          <a class="journey-button journey-button--secondary" routerLink="/contact" fragment="inquiry">
+            {{ content.hero.visitLabel }}
+          </a>
+        </div>
+      </div>
+
+      <div class="journey-hero__stats" aria-label="Kidzee at a glance">
+        @for (counter of content.hero.counters; track counter.label; let index = $index) {
+          <article class="journey-stat" [appScrollReveal]="'zoom-in'" [revealDelay]="index * 120">
+            <span class="journey-stat__icon" aria-hidden="true">{{ index === 0 ? '✦' : '🏫' }}</span>
+            <p class="journey-stat__value">
+              <span>{{ counterValues()[index] }}</span>{{ counter.suffix }}
+            </p>
+            <h2>{{ counter.label }}</h2>
+          </article>
+        }
+      </div>
+    </div>
+    <app-wave-divider [color]="'var(--cream)'" />
+  </section>
+
+  <nav class="journey-nav" aria-label="The Kidzee Journey">
+    @for (item of navigation; track item.href) {
+      <a
+        [href]="item.href"
+        [class.journey-nav__link--active]="activeStation() === item.href.slice(1)"
+        [attr.aria-current]="activeStation() === item.href.slice(1) ? 'location' : null">
+        <span class="journey-nav__dot" aria-hidden="true"></span>
+        <span class="journey-nav__tooltip">{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="journey-roadmap">
+    <svg
+      class="journey-roadmap__svg"
+      [attr.viewBox]="'0 0 ' + viewWidth() + ' ' + viewHeight()"
+      preserveAspectRatio="none"
+      aria-hidden="true">
+      <path class="journey-roadmap__track" [attr.d]="pathData()"></path>
+      <path
+        class="journey-roadmap__line"
+        [attr.d]="pathData()"
+        [attr.stroke-dasharray]="pathLength()"
+        [attr.stroke-dashoffset]="pathLength() * (1 - pathProgress())">
+      </path>
+      @if (!reducedMotion()) {
+        <g
+          class="journey-roadmap__marker"
+          [attr.transform]="'translate(' + markerX() + ' ' + markerY() + ')'">
+          <image
+            href="assets/images/brand/monkey.png"
+            x="-25"
+            y="-34"
+            width="50"
+            height="68"
+            preserveAspectRatio="xMidYMid meet">
+          </image>
+        </g>
+      }
+    </svg>
+
+    <section
+      class="journey-station journey-station--safety"
+      [id]="content.safety.id"
+      aria-labelledby="safety-title">
+      <span class="journey-station__node journey-station__node--safety" aria-hidden="true">
+        <span>01</span><span>🛡️</span>
+      </span>
+      <div class="journey-station__inner">
+        <header class="journey-station__heading" [appScrollReveal]="'fade-up'">
+          <p class="journey-station__eyebrow">01 · {{ content.safety.tagline }}</p>
+          <h2 id="safety-title">{{ content.safety.title }}</h2>
+          <span class="journey-station__underline" aria-hidden="true"></span>
+        </header>
+
+        <div class="safety-layout">
+          <div class="safety-promises">
+            @for (promise of content.safety.promises; track promise.copy; let index = $index) {
+              <article
+                class="safety-promise"
+                [appScrollReveal]="'fade-right'"
+                [revealDelay]="index * 110">
+                <span class="safety-promise__icon" aria-hidden="true">{{ promise.icon }}</span>
+                <p>{{ promise.copy }}</p>
+              </article>
+            }
+          </div>
+
+          <div
+            class="safety-photo-placeholder"
+            role="img"
+            [attr.aria-label]="content.safety.photoDescription"
+            [appScrollReveal]="'fade-left'">
+            <span class="safety-photo-placeholder__shield" aria-hidden="true">🛡️</span>
+            <span class="safety-photo-placeholder__label">{{ content.safety.photoPlaceholder }}</span>
+            <span class="safety-photo-placeholder__note">{{ content.safety.photoDescription }}</span>
+          </div>
+        </div>
+
+        <ul class="safety-chips" aria-label="Safety and care">
+          @for (chip of content.safety.chips; track chip.label; let index = $index) {
+            <li [appScrollReveal]="'zoom-in'" [revealDelay]="index * 85">
+              <span aria-hidden="true">{{ chip.icon }}</span>
+              <span>{{ chip.label }}</span>
+            </li>
+          }
+        </ul>
+
+        <p class="safety-priority" [appScrollReveal]="'zoom-in'">
+          <span aria-hidden="true">♡</span>{{ content.safety.priority }}<span aria-hidden="true">♡</span>
+        </p>
+      </div>
+    </section>
+
+    <app-wave-divider [color]="'var(--lavender)'" [flip]="true" />
+
+    <section
+      class="journey-station journey-station--pentemind"
+      [id]="content.pentemind.id"
+      aria-labelledby="pentemind-title">
+      <span class="journey-station__node journey-station__node--pentemind" aria-hidden="true">
+        <span>02</span><span>🧠</span>
+      </span>
+      <div class="journey-station__inner">
+        <header class="journey-station__heading" [appScrollReveal]="'fade-up'">
+          <p class="journey-station__eyebrow">02 · {{ content.pentemind.tagline }}</p>
+          <h2 id="pentemind-title">{{ content.pentemind.title }}</h2>
+          <span class="journey-station__underline" aria-hidden="true"></span>
+        </header>
+
+        <div class="pentemind-diagram" [appScrollReveal]="'zoom-in'">
+          <svg
+            class="pentemind-diagram__connections"
+            viewBox="0 0 1000 500"
+            preserveAspectRatio="none"
+            aria-hidden="true">
+            @for (mind of content.pentemind.minds; track mind.id) {
+              <path
+                [attr.d]="connectorPath(mind.side, mind.y)"
+                [class.pentemind-diagram__line--active]="activeMind() === mind.id">
+              </path>
+              <circle
+                [attr.cx]="mind.side === 'left' ? 190 : 810"
+                [attr.cy]="mind.y"
+                r="7"
+                [class.pentemind-diagram__point--active]="activeMind() === mind.id">
+              </circle>
+            }
+          </svg>
+
+          <div class="pentemind-diagram__minds pentemind-diagram__minds--left">
+            @for (mind of content.pentemind.minds; track mind.id) {
+              @if (mind.side === 'left') {
+                <button
+                  type="button"
+                  class="pentemind-mind"
+                  [class.pentemind-mind--active]="activeMind() === mind.id"
+                  [attr.aria-pressed]="activeMind() === mind.id"
+                  (mouseenter)="setActiveMind(mind.id)"
+                  (focus)="setActiveMind(mind.id)"
+                  (click)="setActiveMind(mind.id)">
+                  <span>{{ mind.name }}</span>
+                  <small>{{ mind.outcome }}</small>
+                </button>
+              }
+            }
+          </div>
+
+          <div class="pentemind-brain" role="img" [attr.aria-label]="content.pentemind.diagramLabel">
+            <svg viewBox="0 0 180 190" aria-hidden="true">
+              <path class="pentemind-brain__half pentemind-brain__half--yellow"
+                d="M88 17C65 2 38 14 35 38 12 39 8 66 23 80 5 98 18 123 37 127 32 150 54 169 73 159 82 176 91 172 90 154V24Z"/>
+              <path class="pentemind-brain__half pentemind-brain__half--blue"
+                d="M92 17c23-15 50-3 53 21 23 1 27 28 12 42 18 18 5 43-14 47 5 23-17 42-36 32-9 17-18 13-17-5V24Z"/>
+              <path class="pentemind-brain__seam" d="M90 23v132"/>
+              <path class="pentemind-brain__connector" d="M52 60c16-12 30 12 38 0m-37 34c15-13 30 13 37 0m-36 34c16-12 29 12 36 0m38-68c-16-12-30 12-38 0m37 34c-15-13-30 13-37 0m36 34c-16-12-29 12-36 0"/>
+              <circle cx="90" cy="60" r="6"/><circle cx="90" cy="94" r="6"/><circle cx="90" cy="128" r="6"/>
+            </svg>
+            <span>Pentemind</span>
+          </div>
+
+          <div class="pentemind-diagram__minds pentemind-diagram__minds--right">
+            @for (mind of content.pentemind.minds; track mind.id) {
+              @if (mind.side === 'right') {
+                <button
+                  type="button"
+                  class="pentemind-mind"
+                  [class.pentemind-mind--active]="activeMind() === mind.id"
+                  [attr.aria-pressed]="activeMind() === mind.id"
+                  (mouseenter)="setActiveMind(mind.id)"
+                  (focus)="setActiveMind(mind.id)"
+                  (click)="setActiveMind(mind.id)">
+                  <span>{{ mind.name }}</span>
+                  <small>{{ mind.outcome }}</small>
+                </button>
+              }
+            }
+          </div>
+        </div>
+
+        <h3 class="pentemind-elements-title">{{ content.pentemind.elementsTitle }}</h3>
+        <ol class="pentemind-elements">
+          @for (element of content.pentemind.elements; track element.title; let index = $index) {
+            <li class="pentemind-element" [appScrollReveal]="'fade-up'" [revealDelay]="index * 90">
+              <span class="pentemind-element__number">{{ index + 1 }}</span>
+              <span class="pentemind-element__icon" aria-hidden="true">{{ element.icon }}</span>
+              <div>
+                <h3>{{ element.title }}</h3>
+                <p>{{ element.description }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+        <p class="pentemind-closing" [appScrollReveal]="'fade-up'">{{ content.pentemind.closing }}</p>
+      </div>
+    </section>
+  </div>
+</div>

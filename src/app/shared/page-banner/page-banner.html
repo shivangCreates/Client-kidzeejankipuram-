@@ -1,0 +1,12 @@
+<header class="page-banner">
+  <span class="page-banner__doodle page-banner__doodle--one" aria-hidden="true">✦</span>
+  <span class="page-banner__doodle page-banner__doodle--two" aria-hidden="true">✿</span>
+  <div class="page-banner__content">
+    <nav class="page-banner__breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ title() }}</span>
+    </nav>
+    <p class="page-banner__eyebrow">{{ eyebrow() }}</p>
+    <h1>{{ title() }}</h1>
+    <p class="page-banner__description">{{ description() }}</p>
+  </div>
+</header>

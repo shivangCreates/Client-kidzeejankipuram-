@@ -1,0 +1,125 @@
+:host {
+  display: block;
+}
+
+.page-section {
+  padding: clamp(3.8rem, 8vw, 6rem) 0;
+  background: #fff;
+}
+
+.page-section__inner {
+  width: min(100% - 2.5rem, 1160px);
+  margin-inline: auto;
+}
+
+.gallery-filters {
+  display: flex;
+  margin: 1.6rem 0;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.gallery-filter {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  color: var(--purple-dark);
+  background: #fff;
+  border: 1px solid var(--purple);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.gallery-filter:hover {
+  transform: translateY(-2px);
+}
+
+.gallery-filter--active {
+  background: var(--yellow);
+  border-width: 2px;
+}
+
+.gallery-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.gallery-page__image {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--purple-soft);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 3px #fff, var(--shadow-soft);
+  cursor: pointer;
+  aspect-ratio: 3 / 2;
+  animation: gallery-filter-in 240ms ease-out both;
+  transition: transform 160ms ease;
+}
+
+.gallery-page__image:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+}
+
+.gallery-page__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-page__image span {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.35rem 0.65rem;
+  color: var(--purple-dark);
+  background: var(--yellow);
+  border: 1px solid var(--purple);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+@keyframes gallery-filter-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 850px) {
+  .gallery-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .page-section__inner {
+    width: min(100% - 2rem, 1160px);
+  }
+
+  .gallery-page__grid {
+    gap: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-filter,
+  .gallery-page__image {
+    animation: none;
+    transition: none;
+  }
+}

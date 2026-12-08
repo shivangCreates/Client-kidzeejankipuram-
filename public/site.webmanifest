@@ -1,0 +1,18 @@
+{
+  "name": "Kidzee Jankipuram",
+  "short_name": "Kidzee",
+  "description": "A joyful preschool and daycare in Jankipuram, Lucknow.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF9EE",
+  "theme_color": "#FFF9EE",
+  "icons": [
+    {
+      "src": "/assets/images/brand/kidzee.png",
+      "sizes": "768x768",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<app-splash />
+<app-topbar />
+<app-navbar (menuStateChange)="onMenuStateChange($event)" />
+
+<main id="main-content">
+  <router-outlet />
+</main>
+
+<app-footer />
+<app-whatsapp-button [class.whatsapp-button--drawer-open]="mobileMenuOpen()" />
+<app-admission-popup [menuOpen]="mobileMenuOpen()" />

@@ -1,0 +1,109 @@
+:host {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  pointer-events: none;
+}
+
+.splash {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  background: var(--purple);
+  animation: splash-fade-out 300ms ease 900ms forwards;
+}
+
+.splash__glow {
+  position: absolute;
+  width: min(78vw, 560px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(255 232 26 / 20%), transparent 68%);
+}
+
+.splash__logo {
+  position: relative;
+  width: min(78vw, 420px);
+  aspect-ratio: 1;
+  animation: splash-pop 650ms cubic-bezier(0.2, 0.8, 0.2, 1.15) both;
+}
+
+.splash__wordmark {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.splash__monkey {
+  position: absolute;
+  right: 1%;
+  bottom: 36%;
+  display: block;
+  width: 27%;
+  height: auto;
+  object-fit: contain;
+}
+
+.splash p {
+  margin: -4.8rem 0 0;
+  color: var(--yellow);
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 3vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  animation: splash-copy-in 450ms ease 250ms both;
+}
+
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splash-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .splash p {
+    margin-top: -3.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    animation-duration: 100ms;
+    animation-delay: 0ms;
+  }
+
+  .splash__logo,
+  .splash p {
+    animation: none;
+  }
+}

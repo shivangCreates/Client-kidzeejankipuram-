@@ -1,0 +1,16 @@
+:host {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.wave-divider {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.wave-divider--flipped {
+  transform: scaleY(-1);
+}

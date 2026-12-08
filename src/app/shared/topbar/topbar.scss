@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.topbar {
+  color: #fff;
+  background: var(--purple-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.topbar__inner,
+.topbar__right,
+.topbar__location,
+.topbar__socials {
+  display: flex;
+  align-items: center;
+}
+
+.topbar__inner {
+  width: min(100% - 2.5rem, 1200px);
+  min-height: 38px;
+  margin-inline: auto;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.topbar__right {
+  gap: 1.25rem;
+}
+
+.topbar__location {
+  margin: 0;
+  gap: 0.45rem;
+}
+
+.topbar__location svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 1.8;
+}
+
+.topbar__socials {
+  gap: 0.45rem;
+}
+
+.topbar__socials a {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  color: var(--purple-dark);
+  background: var(--yellow);
+  border-radius: 50%;
+  place-items: center;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.topbar__socials a:hover {
+  background: #fff;
+  transform: translateY(-2px) rotate(-6deg);
+}
+
+.topbar__socials svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topbar__socials a:nth-child(2) svg,
+.topbar__socials a:nth-child(3) svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.topbar__socials .icon-fill {
+  fill: var(--yellow);
+  stroke: none;
+}
+
+.topbar__contact {
+  color: #fff;
+  text-decoration: none;
+}
+
+.topbar__contact:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  .topbar__inner {
+    width: min(100% - 1.5rem, 1200px);
+    min-height: 36px;
+  }
+
+  .topbar__contact {
+    display: none;
+  }
+}

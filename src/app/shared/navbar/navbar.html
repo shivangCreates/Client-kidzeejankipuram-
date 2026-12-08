@@ -1,0 +1,55 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" routerLink="/" aria-label="Kidzee Jankipuram home" (click)="closeMenu()">
+      <span class="brand__art" aria-hidden="true">
+        <img class="brand__wordmark" src="assets/images/brand/kidzee.png" alt="" width="90" height="90">
+        <img class="brand__monkey" src="assets/images/brand/monkey.png" alt="" width="42" height="58">
+      </span>
+      <span class="brand__name">Jankipuram</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-navigation"
+      [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      (click)="toggleMenu()"
+      (keydown.escape)="closeMenu()">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="primary-navigation" class="navigation" [class.navigation--open]="menuOpen()" aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="navigation__link--active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/about" routerLinkActive="navigation__link--active" (click)="closeMenu()">About Us</a>
+      <div class="navigation__dropdown">
+        <div class="navigation__programme-heading">
+          <a routerLink="/programmes" routerLinkActive="navigation__link--active" (click)="closeMenu()">Programmes</a>
+          <button
+            type="button"
+            class="dropdown-toggle"
+            [attr.aria-expanded]="programmesOpen()"
+            aria-label="Toggle programmes submenu"
+            (click)="toggleProgrammes()">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+        </div>
+        @if (programmesOpen()) {
+          <div class="navigation__submenu">
+            <a routerLink="/programmes" fragment="playgroup" (click)="closeMenu()">Playgroup</a>
+            <a routerLink="/programmes" fragment="nursery" (click)="closeMenu()">Nursery</a>
+            <a routerLink="/programmes" fragment="kindergarten" (click)="closeMenu()">Kindergarten</a>
+            <a routerLink="/programmes" fragment="daycare" (click)="closeMenu()">Daycare</a>
+          </div>
+        }
+      </div>
+      <a routerLink="/why-kidzee" routerLinkActive="navigation__link--active" (click)="closeMenu()">Why Kidzee</a>
+      <a routerLink="/admissions" routerLinkActive="navigation__link--active" (click)="closeMenu()">Admissions</a>
+      <a routerLink="/gallery" routerLinkActive="navigation__link--active" (click)="closeMenu()">Gallery</a>
+      <a routerLink="/contact" routerLinkActive="navigation__link--active" (click)="closeMenu()">Contact</a>
+      <a class="visit-button visit-button--mobile" routerLink="/admissions" (click)="closeMenu()">Book a School Visit</a>
+    </nav>
+
+    <a class="visit-button visit-button--desktop" routerLink="/admissions">Book a School Visit</a>
+  </div>
+</header>
