@@ -1,10 +1,10 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, inject, Renderer2 } from '@angular/core';
 import { siteContent } from '../../../data/site-content';
-import { HeroMascotComponent } from '../../../shared/hero-mascot/hero-mascot';
 
 @Component({
   selector: 'app-home-hero',
-  imports: [HeroMascotComponent],
+  imports: [NgOptimizedImage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.html',
   styleUrl: './hero.scss',

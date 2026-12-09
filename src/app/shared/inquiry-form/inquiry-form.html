@@ -29,6 +29,9 @@
         <span class="inquiry-result__icon" aria-hidden="true">💛</span>
         <h2>{{ content.inquiryForm.errorHeading }}</h2>
         <p>{{ errorMessage() }}</p>
+        <a class="inquiry-button inquiry-button--whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+          {{ content.inquiryForm.whatsappErrorLabel }}
+        </a>
         <button class="inquiry-button inquiry-button--primary" type="button" (click)="retry()">
           {{ content.inquiryForm.retryLabel }}
         </button>
@@ -71,66 +74,6 @@
             }
           </div>
 
-          <div class="inquiry-field" [class.inquiry-field--filled]="form.controls.email.value">
-            <span class="inquiry-field__icon" aria-hidden="true">✉</span>
-            <input id="email" type="email" formControlName="email" placeholder=" " autocomplete="email"
-              [attr.aria-invalid]="fieldError('email') ? 'true' : null"
-              [attr.aria-describedby]="fieldError('email') ? 'email-error' : null">
-            <label for="email">{{ content.inquiryForm.fields.email }}</label>
-            @if (fieldError('email'); as error) {
-              <p class="inquiry-field__error" id="email-error" aria-live="polite">{{ error }}</p>
-            }
-          </div>
-
-          <div class="inquiry-field" [class.inquiry-field--filled]="form.controls.child_name.value">
-            <span class="inquiry-field__icon" aria-hidden="true">🧒</span>
-            <input id="child_name" type="text" formControlName="child_name" placeholder=" " autocomplete="off"
-              [attr.aria-invalid]="fieldError('child_name') ? 'true' : null"
-              [attr.aria-describedby]="fieldError('child_name') ? 'child_name-error' : null">
-            <label for="child_name">{{ content.inquiryForm.fields.childName }}</label>
-            @if (fieldError('child_name'); as error) {
-              <p class="inquiry-field__error" id="child_name-error" aria-live="polite">{{ error }}</p>
-            }
-          </div>
-
-          <div class="inquiry-field inquiry-field--select" [class.inquiry-field--filled]="form.controls.program.value">
-            <span class="inquiry-field__icon" aria-hidden="true">🎒</span>
-            <select id="program" formControlName="program" autocomplete="off"
-              [attr.aria-invalid]="fieldError('program') ? 'true' : null"
-              [attr.aria-describedby]="fieldError('program') ? 'program-error' : null">
-              <option value="" disabled>{{ content.inquiryForm.fields.chooseProgramme }}</option>
-              @for (program of content.inquiryForm.programs; track program) {
-                <option [value]="program">{{ program }}</option>
-              }
-            </select>
-            <label for="program">{{ content.inquiryForm.fields.programme }}</label>
-            @if (fieldError('program'); as error) {
-              <p class="inquiry-field__error" id="program-error" aria-live="polite">{{ error }}</p>
-            }
-          </div>
-
-          <div class="inquiry-field inquiry-field--select" [class.inquiry-field--filled]="form.controls.child_age.value">
-            <span class="inquiry-field__icon" aria-hidden="true">🕰</span>
-            <select id="child_age" formControlName="child_age" autocomplete="off">
-              <option value="">{{ content.inquiryForm.fields.chooseAge }}</option>
-              @for (age of content.inquiryForm.ages; track age) {
-                <option [value]="age">{{ age }}</option>
-              }
-            </select>
-            <label for="child_age">{{ content.inquiryForm.fields.childAge }}</label>
-          </div>
-
-          <div class="inquiry-field inquiry-field--date" [class.inquiry-field--filled]="form.controls.visit_date.value">
-            <span class="inquiry-field__icon" aria-hidden="true">📅</span>
-            <input id="visit_date" type="date" formControlName="visit_date" [min]="today" autocomplete="off"
-              [attr.aria-invalid]="fieldError('visit_date') ? 'true' : null"
-              [attr.aria-describedby]="fieldError('visit_date') ? 'visit_date-error' : null">
-            <label for="visit_date">{{ content.inquiryForm.fields.visitDate }}</label>
-            @if (fieldError('visit_date'); as error) {
-              <p class="inquiry-field__error" id="visit_date-error" aria-live="polite">{{ error }}</p>
-            }
-          </div>
-
           <div class="inquiry-field inquiry-field--message" [class.inquiry-field--filled]="form.controls.message.value">
             <span class="inquiry-field__icon" aria-hidden="true">💬</span>
             <textarea id="message" formControlName="message" placeholder=" " rows="3" maxlength="300" autocomplete="off"
@@ -142,16 +85,6 @@
             </span>
             @if (fieldError('message'); as error) {
               <p class="inquiry-field__error" id="message-error" aria-live="polite">{{ error }}</p>
-            }
-          </div>
-
-          <div class="inquiry-consent">
-            <input id="consent" type="checkbox" formControlName="consent"
-              [attr.aria-invalid]="fieldError('consent') ? 'true' : null"
-              [attr.aria-describedby]="fieldError('consent') ? 'consent-error' : null">
-            <label for="consent">{{ content.inquiryForm.fields.consent }}</label>
-            @if (fieldError('consent'); as error) {
-              <p class="inquiry-field__error" id="consent-error" aria-live="polite">{{ error }}</p>
             }
           </div>
         </div>
@@ -189,7 +122,10 @@
     <dl class="inquiry-info__details">
       <div>
         <dt><span aria-hidden="true">📍</span> {{ content.inquiryForm.contactLabels.address }}</dt>
-        <dd>{{ content.school.fullAddress }}</dd>
+        <dd>
+          {{ content.school.fullAddress }}
+          <a [href]="content.school.mapUrl" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+        </dd>
       </div>
       <div>
         <dt><span aria-hidden="true">☎</span> {{ content.inquiryForm.contactLabels.phone }}</dt>

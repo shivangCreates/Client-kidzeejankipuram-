@@ -4,11 +4,11 @@ import { siteContent } from '../../data/site-content';
 import { PageBannerComponent } from '../../shared/page-banner/page-banner';
 import { ScrollRevealDirective } from '../../shared/scroll-reveal.directive';
 import { SectionTitleComponent } from '../../shared/section-title/section-title';
-import { InquiryFormComponent } from '../../shared/inquiry-form/inquiry-form';
+import { EnquiryFormComponent } from '../../shared/inquiry-form/inquiry-form';
 
 @Component({
   selector: 'app-contact-page',
-  imports: [PageBannerComponent, ScrollRevealDirective, SectionTitleComponent, InquiryFormComponent],
+  imports: [PageBannerComponent, ScrollRevealDirective, SectionTitleComponent, EnquiryFormComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.html',
   styleUrl: './contact.scss',

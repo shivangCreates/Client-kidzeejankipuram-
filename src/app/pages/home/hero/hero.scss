@@ -217,8 +217,10 @@
   place-items: center;
 }
 
-.hero__mascot app-hero-mascot {
+.hero__image {
+  display: block;
   width: 100%;
+  height: auto;
 }
 
 .hero__blob {

@@ -20,7 +20,7 @@
   <div class="home-section__inner about-preview__layout">
     <div class="about-preview__images" [appScrollReveal]="'fade-right'">
       <figure class="about-preview__image about-preview__image--main">
-        <img [ngSrc]="content.images[0].src" [width]="content.images[0].width" [height]="content.images[0].height" [alt]="content.about.imageAlt">
+        <img [ngSrc]="content.images[0].src" [width]="content.images[0].width" [height]="content.images[0].height" [alt]="content.images[0].alt">
       </figure>
       <figure class="about-preview__image about-preview__image--small">
         <img [ngSrc]="content.images[3].src" [width]="content.images[3].width" [height]="content.images[3].height" [alt]="content.images[3].alt">
@@ -66,7 +66,12 @@
           [fragment]="programme.id"
           [appScrollReveal]="'fade-up'"
           [revealDelay]="index * 90">
-          <span class="programme-card__icon" aria-hidden="true">{{ programme.icon }}</span>
+          <img
+            class="programme-card__teacher-photo"
+            [ngSrc]="programme.teacherPhoto"
+            width="600"
+            height="600"
+            [alt]="programme.teacherPhotoAlt">
           <h3>{{ programme.name }}</h3>
           <p>{{ programme.description }}</p>
           <span class="programme-card__age">{{ programme.age }}</span>

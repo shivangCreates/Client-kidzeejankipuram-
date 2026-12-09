@@ -55,10 +55,22 @@
       [heading]="content.pageSections.team.heading"
       [highlight]="content.pageSections.team.highlight"
       [subtitle]="content.pageSections.team.subtitle" />
+    <img
+      class="about-team__group-photo"
+      [ngSrc]="content.aboutPage.teamPhoto.src"
+      [width]="content.aboutPage.teamPhoto.width"
+      [height]="content.aboutPage.teamPhoto.height"
+      [alt]="content.aboutPage.teamPhoto.alt"
+      [appScrollReveal]="'fade-up'">
     <div class="about-team__grid">
       @for (member of content.aboutPage.team; track member.name; let index = $index) {
         <article class="team-card" [appScrollReveal]="'zoom-in'" [revealDelay]="index * 70">
-          <div class="team-card__portrait" aria-hidden="true">{{ member.icon }}</div>
+          <img
+            class="team-card__portrait"
+            [ngSrc]="member.photo"
+            width="600"
+            height="600"
+            [alt]="member.photoAlt">
           <h3>{{ member.name }}</h3>
           <p>{{ member.role }}</p>
         </article>

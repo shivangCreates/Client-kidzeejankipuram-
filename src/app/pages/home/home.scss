@@ -240,14 +240,14 @@
   border-color: var(--green);
 }
 
-.programme-card__icon {
-  display: grid;
-  width: 64px;
-  height: 64px;
-  background: #fff;
-  border-radius: 21px;
-  font-size: 2rem;
-  place-items: center;
+.programme-card__teacher-photo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 155px;
+  align-self: center;
+  margin-bottom: 0.65rem;
 }
 
 .programme-card h3 {

@@ -8,7 +8,7 @@ import { GalleryLightboxComponent } from '../../shared/gallery-lightbox/gallery-
 import { ScrollRevealDirective } from '../../shared/scroll-reveal.directive';
 import { SectionTitleComponent } from '../../shared/section-title/section-title';
 import { WaveDividerComponent } from '../../shared/wave-divider/wave-divider';
-import { InquiryFormComponent } from '../../shared/inquiry-form/inquiry-form';
+import { EnquiryFormComponent } from '../../shared/inquiry-form/inquiry-form';
 import { MeetCentreHeadComponent } from '../../shared/meet-centre-head/meet-centre-head';
 import { SeoService } from '../../services/seo.service';
 import { HeroComponent } from './hero/hero';
@@ -24,7 +24,7 @@ import { HeroComponent } from './hero/hero';
     WaveDividerComponent,
     FaqAccordionComponent,
     GalleryLightboxComponent,
-    InquiryFormComponent,
+    EnquiryFormComponent,
     MeetCentreHeadComponent,
     HeroComponent,
   ],
@@ -34,7 +34,7 @@ import { HeroComponent } from './hero/hero';
 export class HomePageComponent implements OnInit, OnDestroy {
   protected readonly content = siteContent;
   protected readonly counterValues = signal(siteContent.counters.map(() => 0));
-  protected readonly featuredImages = siteContent.images.slice(0, 6);
+  protected readonly featuredImages = siteContent.images.filter((image) => image.category === 'Activities');
   protected readonly testimonialIndex = signal(0);
   protected readonly carouselPaused = signal(false);
   protected readonly galleryIndex = signal<number | null>(null);

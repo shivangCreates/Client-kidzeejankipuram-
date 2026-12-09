@@ -25,7 +25,7 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('app-topbar')).toBeTruthy();
     expect(compiled.querySelector('h1')?.textContent).toContain('Where kids');
-    expect(compiled.querySelector('app-hero-mascot')).toBeTruthy();
+    expect(compiled.querySelector('img.hero__image[alt="Two children playing with colorful building blocks"]')).toBeTruthy();
     expect(compiled.querySelector('[role="dialog"]')).toBeNull();
     expect(compiled.querySelector('app-inquiry-form')).toBeTruthy();
     expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(

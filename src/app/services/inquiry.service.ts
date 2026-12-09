@@ -1,19 +1,25 @@
+import emailjs from '@emailjs/browser';
 import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 export interface InquiryPayload {
   parent_name: string;
   phone: string;
-  email: string;
-  child_name: string;
-  program: string;
-  child_age: string;
-  visit_date: string;
   message: string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class InquiryService {
-  send(_payload: InquiryPayload): Promise<void> {
-    return Promise.reject(new Error('Inquiry submission service is not configured.'));
+  send(payload: InquiryPayload): Promise<void> {
+    return emailjs.send(
+      environment.emailjsServiceId,
+      environment.emailjsTemplateId,
+      {
+        parent_name: payload.parent_name,
+        phone: payload.phone,
+        message: payload.message,
+      },
+      environment.emailjsPublicKey,
+    ).then(() => undefined);
   }
 }

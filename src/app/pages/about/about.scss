@@ -93,8 +93,18 @@
 .about-team__grid {
   display: grid;
   margin-top: 2.2rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.about-team__group-photo {
+  display: block;
+  width: min(100%, 900px);
+  height: auto;
+  margin: 2rem auto 0;
+  border: 5px solid #fff;
+  border-radius: 26px;
+  box-shadow: var(--shadow-soft);
 }
 
 .team-card {
@@ -106,15 +116,14 @@
 }
 
 .team-card__portrait {
-  display: grid;
+  display: block;
   width: 100%;
   aspect-ratio: 1;
   max-height: 220px;
   background: var(--purple-soft);
   border: 5px solid #fff;
   border-radius: 42% 58% 50% 50% / 45% 45% 55% 55%;
-  font-size: 3.6rem;
-  place-items: center;
+  object-fit: cover;
 }
 
 .team-card h3 {

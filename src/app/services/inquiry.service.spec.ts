@@ -1,21 +1,30 @@
+import emailjs from '@emailjs/browser';
 import { TestBed } from '@angular/core/testing';
+import { environment } from '../../environments/environment';
 import { InquiryPayload, InquiryService } from './inquiry.service';
 
 describe('InquiryService', () => {
-  it('rejects until a real inquiry delivery service is configured', async () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('sends the enquiry using the configured EmailJS service, template, and public key', async () => {
+    const send = vi.spyOn(emailjs, 'send').mockResolvedValue(new emailjs.EmailJSResponseStatus(200, 'OK'));
     await TestBed.configureTestingModule({ providers: [InquiryService] }).compileComponents();
     const service = TestBed.inject(InquiryService);
     const payload: InquiryPayload = {
       parent_name: 'Asha Sharma',
       phone: '9876543210',
-      email: 'asha@example.com',
-      child_name: 'Aarav',
-      program: 'Playgroup',
-      child_age: '2-3 years',
-      visit_date: '',
       message: '',
     };
 
-    await expect(service.send(payload)).rejects.toThrow('Inquiry submission service is not configured.');
+    await service.send(payload);
+
+    expect(send).toHaveBeenCalledWith(
+      'service_y8hzp5l',
+      'template_1fynhvk',
+      payload,
+      environment.emailjsPublicKey,
+    );
   });
 });
