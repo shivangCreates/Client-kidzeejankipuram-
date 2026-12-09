@@ -4,12 +4,15 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist/kidzee-jankipuram/browser",
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/about", "destination": "/about/index.html" },
-    { "source": "/programmes", "destination": "/programmes/index.html" },
-    { "source": "/why-kidzee", "destination": "/why-kidzee/index.html" },
-    { "source": "/admissions", "destination": "/admissions/index.html" },
-    { "source": "/gallery", "destination": "/gallery/index.html" },
-    { "source": "/contact", "destination": "/contact/index.html" }
+  "routes": [
+    { "src": "^/$", "dest": "/index.html" },
+    { "src": "^/about$", "dest": "/about/index.html" },
+    { "src": "^/programmes$", "dest": "/programmes/index.html" },
+    { "src": "^/why-kidzee$", "dest": "/why-kidzee/index.html" },
+    { "src": "^/admissions$", "dest": "/admissions/index.html" },
+    { "src": "^/gallery$", "dest": "/gallery/index.html" },
+    { "src": "^/contact$", "dest": "/contact/index.html" },
+    { "handle": "filesystem" },
+    { "src": "/.*", "status": 404 }
   ]
 }
