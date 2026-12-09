@@ -1,4 +1,5 @@
-import { Component, OnDestroy, AfterViewInit, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, OnDestroy, AfterViewInit, PLATFORM_ID, inject, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 import { siteContent } from '../../data/site-content';
@@ -15,10 +16,15 @@ export class WhatsappButtonComponent implements AfterViewInit, OnDestroy {
   private hideTooltipTimer?: number;
   private footerObserver?: IntersectionObserver;
   private inquiryObserver?: IntersectionObserver;
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly router = inject(Router);
   private navigationSubscription?: Subscription;
 
   ngAfterViewInit(): void {
+    if (!this.isBrowser) {
+      return;
+    }
+
     this.tooltipTimer = window.setTimeout(() => {
       this.tooltipVisible.set(true);
       this.hideTooltipTimer = window.setTimeout(() => this.tooltipVisible.set(false), 4000);

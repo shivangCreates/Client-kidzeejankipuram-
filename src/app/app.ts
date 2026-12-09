@@ -59,7 +59,7 @@ export class App implements OnInit, OnDestroy {
     );
     const fragment = this.router.routerState.snapshot.root.fragment;
     const target = fragment ? this.document.getElementById(fragment) : null;
-    if (target && typeof target.scrollIntoView === 'function') {
+    if (target && typeof window !== 'undefined' && typeof target.scrollIntoView === 'function') {
       window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } else {
       this.document.documentElement.scrollTop = 0;

@@ -1,4 +1,5 @@
-import { AfterViewInit, Directive, ElementRef, OnDestroy, Renderer2, inject, input, output } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { AfterViewInit, Directive, ElementRef, OnDestroy, PLATFORM_ID, Renderer2, inject, input, output } from '@angular/core';
 
 export type RevealVariant = 'fade-up' | 'fade-left' | 'fade-right' | 'zoom-in';
 
@@ -12,6 +13,7 @@ export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
 
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly renderer = inject(Renderer2);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private observer?: IntersectionObserver;
 
   ngAfterViewInit(): void {
@@ -19,6 +21,11 @@ export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
     this.renderer.setAttribute(node, 'data-reveal', this.variant());
     this.renderer.setStyle(node, '--reveal-delay', `${Math.max(0, this.revealDelay())}ms`);
     this.renderer.setAttribute(node, 'data-reveal-pending', '');
+
+    if (!this.isBrowser) {
+      this.reveal();
+      return;
+    }
 
     const reducedMotion = typeof window.matchMedia === 'function'
       && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

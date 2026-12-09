@@ -1,5 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, inject, Renderer2 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, PLATFORM_ID, inject, Renderer2 } from '@angular/core';
 import { siteContent } from '../../../data/site-content';
 
 @Component({
@@ -14,10 +15,11 @@ export class HeroComponent {
   protected readonly callHref = `tel:+${siteContent.whatsappNumber}`;
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly renderer = inject(Renderer2);
-  private readonly finePointer = typeof window.matchMedia === 'function'
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly finePointer = this.isBrowser && typeof window.matchMedia === 'function'
     ? window.matchMedia('(hover: hover) and (pointer: fine)')
     : { matches: false };
-  private readonly reducedMotion = typeof window.matchMedia === 'function'
+  private readonly reducedMotion = this.isBrowser && typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : { matches: false };
 

@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, HostListener, OnDestroy, OnInit, inject, input, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Component, HostListener, OnDestroy, OnInit, PLATFORM_ID, inject, input, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 
@@ -12,6 +12,7 @@ export class AdmissionPopupComponent implements OnInit, OnDestroy {
   readonly menuOpen = input(false);
   protected readonly isOpen = signal(false);
   private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly router = inject(Router);
   private navigationSubscription?: Subscription;
   private showTimeout?: number;
@@ -20,6 +21,10 @@ export class AdmissionPopupComponent implements OnInit, OnDestroy {
   private previousBodyOverflow = '';
 
   ngOnInit(): void {
+    if (!this.isBrowser) {
+      return;
+    }
+
     this.scheduleOnHome(this.router.url);
     this.navigationSubscription = this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))

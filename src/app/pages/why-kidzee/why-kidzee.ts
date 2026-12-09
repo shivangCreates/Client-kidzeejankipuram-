@@ -5,9 +5,11 @@ import {
   ElementRef,
   OnDestroy,
   OnInit,
+  PLATFORM_ID,
   inject,
   signal,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { siteContent } from '../../data/site-content';
 import { whyKidzeeContent } from '../../data/why-kidzee.content';
@@ -39,6 +41,7 @@ export class WhyKidzeePageComponent implements OnInit, AfterViewInit, OnDestroy 
   protected readonly reducedMotion = signal(false);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly stationObserver?: IntersectionObserver;
   private scrollFrame?: number;
   private measureFrame?: number;
@@ -47,7 +50,7 @@ export class WhyKidzeePageComponent implements OnInit, AfterViewInit, OnDestroy 
   private resizeObserver?: ResizeObserver;
 
   constructor() {
-    if (typeof IntersectionObserver !== 'undefined') {
+    if (this.isBrowser && typeof IntersectionObserver !== 'undefined') {
       this.stationObserver = new IntersectionObserver(
         (entries) => {
           const visible = entries
@@ -63,7 +66,7 @@ export class WhyKidzeePageComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   ngOnInit(): void {
-    if (typeof window.matchMedia === 'function') {
+    if (this.isBrowser && typeof window.matchMedia === 'function') {
       this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       this.reducedMotion.set(this.reducedMotionQuery.matches);
       this.reducedMotionQuery.addEventListener('change', this.handleMotionPreference);
@@ -72,6 +75,10 @@ export class WhyKidzeePageComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   ngAfterViewInit(): void {
+    if (!this.isBrowser) {
+      return;
+    }
+
     const stations = this.host.nativeElement.querySelectorAll<HTMLElement>('.journey-station');
     stations.forEach((station) => this.stationObserver?.observe(station));
 
@@ -90,8 +97,10 @@ export class WhyKidzeePageComponent implements OnInit, AfterViewInit, OnDestroy 
     this.stationObserver?.disconnect();
     this.resizeObserver?.disconnect();
     this.reducedMotionQuery?.removeEventListener('change', this.handleMotionPreference);
-    window.removeEventListener('scroll', this.schedulePathUpdate);
-    window.removeEventListener('resize', this.measureRoadmap);
+    if (this.isBrowser) {
+      window.removeEventListener('scroll', this.schedulePathUpdate);
+      window.removeEventListener('resize', this.measureRoadmap);
+    }
     if (this.scrollFrame !== undefined) {
       window.cancelAnimationFrame(this.scrollFrame);
     }
@@ -182,7 +191,7 @@ export class WhyKidzeePageComponent implements OnInit, AfterViewInit, OnDestroy 
   };
 
   private animateCounters(): void {
-    if (this.reducedMotion()) {
+    if (!this.isBrowser || this.reducedMotion()) {
       this.counterValues.set(whyKidzeeContent.hero.counters.map((counter) => counter.value));
       return;
     }

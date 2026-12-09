@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { NgOptimizedImage } from '@angular/common';
+import { isPlatformBrowser, NgOptimizedImage } from '@angular/common';
+import { PLATFORM_ID } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { siteContent } from '../../data/site-content';
 import { FaqAccordionComponent } from '../../shared/faq-accordion/faq-accordion';
@@ -43,6 +44,7 @@ export class HomePageComponent implements OnInit, OnDestroy {
   protected readonly mapEmbedUrl: SafeResourceUrl = inject(DomSanitizer).bypassSecurityTrustResourceUrl(
     siteContent.school.mapEmbedUrl,
   );
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private countersStarted = false;
   private carouselTimer?: number;
   private counterFrame?: number;
@@ -51,6 +53,10 @@ export class HomePageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.seoService.setHomeStructuredData();
+    if (!this.isBrowser) {
+      return;
+    }
+
     const prefersReducedMotion = typeof window.matchMedia === 'function'
       && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!prefersReducedMotion) {
@@ -78,6 +84,11 @@ export class HomePageComponent implements OnInit, OnDestroy {
     }
 
     this.countersStarted = true;
+    if (!this.isBrowser) {
+      this.counterValues.set(siteContent.counters.map((counter) => counter.value));
+      return;
+    }
+
     const startedAt = performance.now();
     const duration = 1400;
     const update = (now: number): void => {
