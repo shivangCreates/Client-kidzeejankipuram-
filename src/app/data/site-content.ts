@@ -37,7 +37,7 @@ export interface FAQItem {
 export const siteContent = {
   whatsappNumber: '918604632318',
   seo: {
-    siteUrl: 'https://kidzeejankipuram.in',
+    siteUrl: 'https://www.kidzeejankipuram.com',
     openGraphImage: '/assets/images/brand/og-image.jpg',
     socialLinks: [] as string[],
   },

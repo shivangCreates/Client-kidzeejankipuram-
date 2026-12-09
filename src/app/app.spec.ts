@@ -29,8 +29,9 @@ describe('App', () => {
     expect(compiled.querySelector('[role="dialog"]')).toBeNull();
     expect(compiled.querySelector('app-inquiry-form')).toBeTruthy();
     expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
-      'https://kidzeejankipuram.in/',
+      'https://www.kidzeejankipuram.com/',
     );
+    expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
     const businessData = JSON.parse(document.getElementById('kidzee-business-jsonld')?.textContent ?? '{}');
     expect(businessData['@type']).toEqual(['ChildCare', 'LocalBusiness']);
     expect(businessData.telephone).toBe('+918604632318');
@@ -84,7 +85,10 @@ describe('App', () => {
       'Contact Kidzee Jankipuram preschool at Sector G, Lucknow.',
     );
     expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
-      'https://kidzeejankipuram.in/contact',
+      'https://www.kidzeejankipuram.com/contact',
+    );
+    expect(document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.content).toBe(
+      'https://www.kidzeejankipuram.com/contact',
     );
 
     await router.navigateByUrl('/admissions');
