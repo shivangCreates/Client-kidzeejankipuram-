@@ -38,8 +38,11 @@ export class SeoService {
     const school = siteContent.school;
     const confirmedPhone = this.isConfirmed(school.phone) ? school.phone : undefined;
     const confirmedEmail = this.isConfirmed(school.email) ? school.email : undefined;
-    const confirmedAddress = this.isConfirmed(school.fullAddress) ? school.fullAddress : undefined;
-    const confirmedHours = this.isConfirmed(school.hours) ? school.hours : undefined;
+    const telephone = confirmedPhone
+      ? confirmedPhone.startsWith('+')
+        ? confirmedPhone
+        : `+91${confirmedPhone.replace(/\D/g, '')}`
+      : undefined;
     const image = this.imageUrl;
 
     this.setJsonLd('kidzee-business-jsonld', {
@@ -47,20 +50,27 @@ export class SeoService {
       '@id': `${this.siteUrl}/#school`,
       '@type': ['ChildCare', 'LocalBusiness'],
       name: school.name,
-      ...(confirmedPhone ? { telephone: confirmedPhone } : {}),
+      url: this.siteUrl,
+      description: siteContent.hero.description,
+      ...(telephone ? { telephone } : {}),
       ...(confirmedEmail ? { email: confirmedEmail } : {}),
-      ...(confirmedHours ? { openingHours: confirmedHours } : {}),
       image,
       logo: new URL('/assets/images/brand/kidzee.png', `${this.siteUrl}/`).toString(),
       address: {
         '@type': 'PostalAddress',
-        ...(confirmedAddress ? { streetAddress: confirmedAddress } : {}),
-        addressLocality: 'Jankipuram, Lucknow',
-        addressRegion: 'Uttar Pradesh',
+        streetAddress: school.streetAddress,
+        addressLocality: school.addressLocality,
+        addressRegion: school.addressRegion,
         addressCountry: 'IN',
       },
-      areaServed: 'Lucknow',
-      sameAs: siteContent.seo.socialLinks,
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: school.geo.latitude,
+        longitude: school.geo.longitude,
+      },
+      hasMap: school.mapUrl,
+      areaServed: ['Sector G, Jankipuram', 'Lucknow'],
+      ...(siteContent.seo.socialLinks.length > 0 ? { sameAs: siteContent.seo.socialLinks } : {}),
       potentialAction: {
         '@type': 'ContactAction',
         target: `${this.siteUrl}/contact`,

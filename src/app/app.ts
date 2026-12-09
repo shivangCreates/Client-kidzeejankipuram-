@@ -53,7 +53,7 @@ export class App implements OnInit, OnDestroy {
     }
 
     this.seoService.setRouteMetadata(
-      activeRoute.title ?? 'Kidzee Jankipuram | Preschool & Daycare',
+      activeRoute.title ?? 'Kidzee Preschool & Daycare | Sector G, Jankipuram, Lucknow',
       activeRoute.data['description'] ?? 'Preschool and daycare in Sector G, Jankipuram, Lucknow.',
       this.router.url,
     );

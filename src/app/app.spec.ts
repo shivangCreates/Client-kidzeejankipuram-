@@ -31,7 +31,16 @@ describe('App', () => {
     expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
       'https://kidzeejankipuram.in/',
     );
-    expect(document.getElementById('kidzee-business-jsonld')?.textContent).toContain('"@type":["ChildCare","LocalBusiness"]');
+    const businessData = JSON.parse(document.getElementById('kidzee-business-jsonld')?.textContent ?? '{}');
+    expect(businessData['@type']).toEqual(['ChildCare', 'LocalBusiness']);
+    expect(businessData.telephone).toBe('+918604632318');
+    expect(businessData.address.addressLocality).toBe('Lucknow');
+    expect(businessData.geo).toEqual({
+      '@type': 'GeoCoordinates',
+      latitude: 26.913311,
+      longitude: 80.9528122,
+    });
+    expect(businessData.hasMap).toContain('google.com/maps');
     expect(compiled.querySelector<HTMLAnchorElement>('.whatsapp__link')?.href).toContain(
       'https://wa.me/918604632318?text=Hello%20Kidzee%20Jankipuram',
     );
@@ -54,7 +63,7 @@ describe('App', () => {
     await fixture.whenStable();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(document.title).toBe('Why Kidzee? | The Kidzee Journey');
+    expect(document.title).toBe('Why Choose Kidzee? | Jankipuram Preschool');
     expect(compiled.querySelectorAll('h1')).toHaveLength(1);
     expect(compiled.querySelector('#station-safety h2')?.textContent).toContain('Safety & Security');
     expect(compiled.querySelector('#station-pentemind h2')?.textContent).toContain('Pentemind');
@@ -70,9 +79,9 @@ describe('App', () => {
     await router.navigateByUrl('/contact');
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(document.title).toBe('Contact Us | Kidzee Jankipuram');
+    expect(document.title).toBe('Contact Kidzee | Sector G, Jankipuram, Lucknow');
     expect(document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content).toContain(
-      'Find Kidzee Jankipuram',
+      'Contact Kidzee Jankipuram preschool at Sector G, Lucknow.',
     );
     expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
       'https://kidzeejankipuram.in/contact',
