@@ -1,5 +1,6 @@
 import { Component, output, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { siteContent } from '../../data/site-content';
 
 @Component({
   selector: 'app-navbar',
@@ -8,6 +9,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './navbar.scss',
 })
 export class NavbarComponent {
+  protected readonly schoolPhone = siteContent.school.phone;
+  protected readonly callHref = `tel:+${siteContent.whatsappNumber}`;
   readonly menuStateChange = output<boolean>();
   protected readonly menuOpen = signal(false);
   protected readonly programmesOpen = signal(false);

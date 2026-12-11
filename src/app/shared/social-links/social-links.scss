@@ -1,0 +1,80 @@
+:host {
+  display: block;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.social-links__link {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 16%);
+  place-items: center;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.social-links__link--instagram {
+  background: linear-gradient(135deg, #feda75 0%, #fa7e1e 35%, #d62976 68%, #4f5bd5 100%);
+}
+
+.social-links__link--facebook {
+  background: #1877f2;
+}
+
+.social-links__link--youtube {
+  background: #ff0033;
+}
+
+.social-links__link:hover,
+.social-links__link:focus-visible {
+  filter: brightness(1.08);
+  box-shadow: 0 5px 12px rgb(0 0 0 / 24%);
+  transform: translateY(-4px) scale(1.08) rotate(-5deg);
+}
+
+.social-links__link:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.social-links__link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.social-links__link--instagram svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.social-links__dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.social-links__link--facebook svg,
+.social-links__link--youtube svg {
+  fill: currentColor;
+}
+
+.social-links__play {
+  fill: #ff0033;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-links__link {
+    transition: none;
+  }
+
+  .social-links__link:hover,
+  .social-links__link:focus-visible {
+    transform: none;
+  }
+}

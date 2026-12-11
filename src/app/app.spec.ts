@@ -26,13 +26,17 @@ describe('App', () => {
     expect(compiled.querySelector('app-topbar')).toBeTruthy();
     expect(compiled.querySelector('h1')?.textContent).toContain('Where kids');
     expect(compiled.querySelector('.trust-strip')).toBeNull();
-    expect(compiled.querySelector<HTMLAnchorElement>('.footer__social-link[href*="instagram.com"]')?.href).toBe(
+    expect(compiled.querySelector<HTMLAnchorElement>('.call-button')?.href).toBe('tel:+918604632318');
+    expect(compiled.querySelectorAll('app-social-links')).toHaveLength(2);
+    expect(compiled.querySelectorAll('app-footer app-social-links a')).toHaveLength(3);
+    expect(compiled.querySelectorAll('app-topbar app-social-links a')).toHaveLength(3);
+    expect(compiled.querySelector<HTMLAnchorElement>('app-footer app-social-links a[href*="instagram.com"]')?.href).toBe(
       'https://www.instagram.com/kidzeejankipuramlucknow/',
     );
-    expect(compiled.querySelector<HTMLAnchorElement>('.footer__social-link[href*="facebook.com"]')?.href).toBe(
+    expect(compiled.querySelector<HTMLAnchorElement>('app-footer app-social-links a[href*="facebook.com"]')?.href).toBe(
       'https://www.facebook.com/share/1AEPsWNRpR/?mibextid=wwXIfr',
     );
-    expect(compiled.querySelector<HTMLAnchorElement>('.footer__social-link[href*="youtube.com"]')?.href).toBe(
+    expect(compiled.querySelector<HTMLAnchorElement>('app-footer app-social-links a[href*="youtube.com"]')?.href).toBe(
       'https://www.youtube.com/@kidzeejankipuram',
     );
     expect(compiled.querySelector('img.hero__image[alt="Two children playing with colorful building blocks"]')).toBeTruthy();

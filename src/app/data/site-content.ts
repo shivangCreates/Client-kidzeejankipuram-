@@ -35,7 +35,7 @@ export const siteContent = {
       'https://www.instagram.com/kidzeejankipuramlucknow/',
       'https://www.facebook.com/share/1AEPsWNRpR/?mibextid=wwXIfr',
       'https://www.youtube.com/@kidzeejankipuram',
-    ],
+    ] as const,
   },
   school: {
     name: 'Kidzee Jankipuram',

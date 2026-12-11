@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { SocialLinksComponent } from '../social-links/social-links';
 
 @Component({
   selector: 'app-topbar',
-  imports: [RouterLink],
+  imports: [SocialLinksComponent],
   templateUrl: './topbar.html',
   styleUrl: './topbar.scss',
 })
