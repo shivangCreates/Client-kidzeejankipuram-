@@ -1,21 +1,6 @@
 <app-home-hero />
 <app-wave-divider [color]="'#ffffff'" />
 
-<section class="home-section trust-strip" aria-label="Kidzee at a glance">
-  <div class="home-section__inner">
-    <div class="trust-strip__grid">
-      @for (counter of content.counters; track counter.label; let index = $index) {
-        <article class="trust-counter" [appScrollReveal]="'zoom-in'" [revealDelay]="index * 100" (revealed)="startCounters()">
-          <span class="trust-counter__icon" [class]="'trust-counter__icon trust-counter__icon--' + counter.tone" aria-hidden="true">{{ counter.icon }}</span>
-          <p class="trust-counter__value">{{ counterValues()[index] }}{{ counter.suffix }}</p>
-          <h2>{{ counter.label }}</h2>
-        </article>
-      }
-    </div>
-  </div>
-</section>
-<app-wave-divider [color]="'var(--purple-soft)'" />
-
 <section class="home-section about-preview" aria-labelledby="about-preview-title">
   <div class="home-section__inner about-preview__layout">
     <div class="about-preview__images" [appScrollReveal]="'fade-right'">

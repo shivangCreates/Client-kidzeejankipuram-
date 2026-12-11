@@ -25,6 +25,16 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('app-topbar')).toBeTruthy();
     expect(compiled.querySelector('h1')?.textContent).toContain('Where kids');
+    expect(compiled.querySelector('.trust-strip')).toBeNull();
+    expect(compiled.querySelector<HTMLAnchorElement>('.footer__social-link[href*="instagram.com"]')?.href).toBe(
+      'https://www.instagram.com/kidzeejankipuramlucknow/',
+    );
+    expect(compiled.querySelector<HTMLAnchorElement>('.footer__social-link[href*="facebook.com"]')?.href).toBe(
+      'https://www.facebook.com/share/1AEPsWNRpR/?mibextid=wwXIfr',
+    );
+    expect(compiled.querySelector<HTMLAnchorElement>('.footer__social-link[href*="youtube.com"]')?.href).toBe(
+      'https://www.youtube.com/@kidzeejankipuram',
+    );
     expect(compiled.querySelector('img.hero__image[alt="Two children playing with colorful building blocks"]')).toBeTruthy();
     expect(compiled.querySelector('[role="dialog"]')).toBeNull();
     expect(compiled.querySelector('app-inquiry-form')).toBeTruthy();

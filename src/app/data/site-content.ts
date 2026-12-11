@@ -1,11 +1,3 @@
-export interface TrustCounter {
-  label: string;
-  value: number;
-  suffix: string;
-  icon: string;
-  tone: string;
-}
-
 export interface Programme {
   id: string;
   name: string;
@@ -39,7 +31,11 @@ export const siteContent = {
   seo: {
     siteUrl: 'https://www.kidzeejankipuram.com',
     openGraphImage: '/assets/images/brand/og-image.jpg',
-    socialLinks: [] as string[],
+    socialLinks: [
+      'https://www.instagram.com/kidzeejankipuramlucknow/',
+      'https://www.facebook.com/share/1AEPsWNRpR/?mibextid=wwXIfr',
+      'https://www.youtube.com/@kidzeejankipuram',
+    ],
   },
   school: {
     name: 'Kidzee Jankipuram',
@@ -174,12 +170,6 @@ export const siteContent = {
       messageMaxLength: 'Please keep your message under 300 characters.',
     },
   },
-  counters: [
-    { label: 'Happy Kids', value: 250, suffix: '+', icon: '☺', tone: 'pink' },
-    { label: 'Years of Experience', value: 12, suffix: '+', icon: '✿', tone: 'yellow' },
-    { label: 'Trained Teachers', value: 18, suffix: '+', icon: '✦', tone: 'sky' },
-    { label: 'Programmes', value: 4, suffix: '', icon: '▦', tone: 'green' },
-  ] satisfies readonly TrustCounter[],
   about: {
     eyebrow: 'A little about us',
     heading: 'Big beginnings start with',

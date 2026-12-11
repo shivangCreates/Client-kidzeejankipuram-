@@ -34,7 +34,6 @@ import { HeroComponent } from './hero/hero';
 })
 export class HomePageComponent implements OnInit, OnDestroy {
   protected readonly content = siteContent;
-  protected readonly counterValues = signal(siteContent.counters.map(() => 0));
   protected readonly featuredImages = siteContent.images.filter((image) => image.category === 'Activities');
   protected readonly testimonialIndex = signal(0);
   protected readonly carouselPaused = signal(false);
@@ -45,9 +44,7 @@ export class HomePageComponent implements OnInit, OnDestroy {
     siteContent.school.mapEmbedUrl,
   );
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private countersStarted = false;
   private carouselTimer?: number;
-  private counterFrame?: number;
   private touchStartX: number | null = null;
   private readonly seoService = inject(SeoService);
 
@@ -73,33 +70,6 @@ export class HomePageComponent implements OnInit, OnDestroy {
     if (this.carouselTimer !== undefined) {
       window.clearInterval(this.carouselTimer);
     }
-    if (this.counterFrame !== undefined) {
-      window.cancelAnimationFrame(this.counterFrame);
-    }
-  }
-
-  protected startCounters(): void {
-    if (this.countersStarted) {
-      return;
-    }
-
-    this.countersStarted = true;
-    if (!this.isBrowser) {
-      this.counterValues.set(siteContent.counters.map((counter) => counter.value));
-      return;
-    }
-
-    const startedAt = performance.now();
-    const duration = 1400;
-    const update = (now: number): void => {
-      const progress = Math.min(1, (now - startedAt) / duration);
-      this.counterValues.set(siteContent.counters.map((counter) => Math.round(counter.value * progress)));
-      if (progress < 1) {
-        this.counterFrame = requestAnimationFrame(update);
-      }
-    };
-
-    this.counterFrame = requestAnimationFrame(update);
   }
 
   protected setTestimonial(index: number): void {
