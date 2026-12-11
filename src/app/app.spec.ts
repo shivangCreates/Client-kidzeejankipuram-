@@ -26,7 +26,8 @@ describe('App', () => {
     expect(compiled.querySelector('app-topbar')).toBeTruthy();
     expect(compiled.querySelector('h1')?.textContent).toContain('Where kids');
     expect(compiled.querySelector('.trust-strip')).toBeNull();
-    expect(compiled.querySelector<HTMLAnchorElement>('.call-button')?.href).toBe('tel:+918604632318');
+    expect(compiled.querySelector<HTMLAnchorElement>('.topbar__call-button')?.href).toBe('tel:+918604632318');
+    expect(compiled.querySelector('.topbar__right')?.firstElementChild?.classList.contains('topbar__call-button')).toBe(true);
     expect(compiled.querySelectorAll('app-social-links')).toHaveLength(2);
     expect(compiled.querySelectorAll('app-footer app-social-links a')).toHaveLength(3);
     expect(compiled.querySelectorAll('app-topbar app-social-links a')).toHaveLength(3);
